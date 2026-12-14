@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Bài 2 – Ngữ pháp Minna no Nihongo</title>
+<meta name="claude:search" content="Trang ôn tập ngữ pháp tiếng Nhật Bài 2 sách Minna no Nihongo Sơ cấp I, giải thích bằng tiếng Việt. Gồm phần lý thuyết có furigana và nút nghe, thẻ ghi nhớ lật hai chiều Nhật–Việt, và bài trắc nghiệm tự chấm điểm có giải thích. Giống một bộ flashcard và quiz học tiếng Nhật sơ cấp.">
+<style>
+  :root {
+    --ink: #1F2430; --red: #B23A2E; --pine: #2E5E4E; --slate: #5B6475;
+    --tint: #F5EEEE; --tint2: #E3ECE8; --line: #E6E1E1; --gold: #C99A3B;
+    --jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Arial, var(--jp); color: var(--ink); background: #fff; line-height: 1.6; }
+  .jp { font-family: var(--jp); }
+  header { padding: 28px 24px 0; max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+  .sun { width: 56px; height: 56px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 26px; flex: none; }
+  h1 { font-size: 26px; margin: 0; }
+  header p { margin: 0; color: var(--slate); font-size: 14px; }
+  nav { max-width: 960px; margin: 20px auto 0; padding: 0 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button { border: 0; background: var(--tint); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-size: 15px; cursor: pointer; font-weight: 600; }
+  nav button.on { background: var(--ink); color: #fff; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 24px 60px; }
+  section[hidden] { display: none; }
+  .toolbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 4px 0 16px; color: var(--slate); font-size: 14px; }
+  .toolbar label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  ruby rt { font-size: 0.5em; color: var(--slate); }
+  body.nofuri ruby rt { visibility: hidden; }
+
+  /* Lý thuyết */
+  .point { border-radius: 14px; background: var(--tint); padding: 20px 22px; margin-bottom: 18px; }
+  .point h2 { margin: 0 0 10px; font-size: 21px; display: flex; gap: 12px; align-items: center; }
+  .num { width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; display: inline-grid; place-items: center; font-size: 16px; flex: none; }
+  .point h3 { font-size: 16px; color: var(--red); margin: 16px 0 4px; }
+  .point p { margin: 4px 0 8px; }
+  .ex { background: #fff; border-radius: 10px; padding: 10px 14px; margin: 8px 0; display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 10px; align-items: start; }
+  .ex .n { color: var(--pine); font-weight: 700; font-size: 18px; }
+  .ex .lines div.j { font-family: var(--jp); font-size: 19px; }
+  .ex .lines div.v { color: var(--slate); font-size: 15px; font-style: italic; margin-bottom: 4px; }
+  body.hidevn .ex .lines div.v { filter: blur(5px); cursor: pointer; }
+  body.hidevn .ex .lines div.v.peek { filter: none; }
+  .note { border-left: 0; background: #fff; border-radius: 10px; padding: 8px 14px; margin-top: 8px; }
+  .note b { color: var(--red); }
+  .speak { border: 0; background: var(--tint2); color: var(--pine); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font-size: 15px; }
+  .patterns .ex { background: var(--tint); }
+  .kosoa { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 10px 0; }
+  .kosoa div { background: #fff; border-radius: 10px; padding: 12px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+  .kosoa b { font-size: 24px; color: var(--red); }
+  .kosoa span { font-size: 17px; }
+  .kosoa small { color: var(--slate); font-size: 13px; }
+
+  /* Thẻ */
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .card { width: 100%; max-width: 680px; min-height: 260px; border-radius: 18px; background: var(--tint); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 28px; cursor: pointer; user-select: none; position: relative; }
+  .card.back { background: var(--tint2); }
+  .card .tag { position: absolute; top: 14px; left: 18px; font-size: 13px; color: var(--slate); }
+  .card .face { font-size: 24px; }
+  .card .face .j { font-family: var(--jp); font-size: 26px; }
+  .card .hint { position: absolute; bottom: 12px; font-size: 13px; color: var(--slate); }
+  .ctrl { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .btn { border: 0; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 15px; cursor: pointer; }
+  .btn.alt { background: var(--tint); color: var(--ink); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .count { color: var(--slate); font-size: 14px; }
+
+  /* Trắc nghiệm */
+  .q { border-radius: 14px; background: var(--tint); padding: 22px; }
+  .q .meta { color: var(--slate); font-size: 14px; display: flex; justify-content: space-between; }
+  .bar { height: 6px; background: #fff; border-radius: 9px; margin: 8px 0 16px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--pine); width: 0; transition: width .3s; }
+  .q .stem { font-size: 18px; margin-bottom: 14px; }
+  .q .stem .j { font-family: var(--jp); font-size: 22px; display: block; margin-top: 6px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { text-align: left; border: 2px solid transparent; background: #fff; border-radius: 10px; padding: 12px 16px; font-size: 17px; cursor: pointer; font-family: inherit; color: inherit; }
+  .opt:hover:not(:disabled) { border-color: var(--line); }
+  .opt.ok { border-color: var(--pine); background: var(--tint2); }
+  .opt.bad { border-color: var(--red); background: #F6DEDB; }
+  .opt:disabled { cursor: default; }
+  .explain { margin-top: 14px; background: #fff; border-radius: 10px; padding: 12px 16px; font-size: 15px; }
+  .explain b.ok { color: var(--pine); } .explain b.bad { color: var(--red); }
+  .result { text-align: center; padding: 30px 20px; border-radius: 14px; background: var(--tint); }
+  .result .big { font-size: 56px; font-weight: 700; color: var(--red); }
+  .review { text-align: left; margin-top: 18px; }
+  .review div { background: #fff; border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 15px; }
+  .small { font-size: 13px; color: var(--slate); }
+  @media (max-width: 600px) { .card .face .j { font-size: 21px; } h1 { font-size: 21px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="sun">2</div>
+  <div>
+    <h1>Ôn tập Bài 2 · Ngữ pháp</h1>
+    <p>Minna no Nihongo Sơ cấp I</p>
+  </div>
+</header>
+<nav>
+  <button data-tab="ly" class="on">📖 Lý thuyết</button>
+  <button data-tab="the">🃏 Thẻ ghi nhớ</button>
+  <button data-tab="tn">✏️ Trắc nghiệm</button>
+</nav>
+<main>
+  <section id="ly">
+    <div class="toolbar">
+      <label><input type="checkbox" id="furi" checked> Hiện furigana</label>
+      <label><input type="checkbox" id="hidevn"> Che nghĩa tiếng Việt (bấm vào để xem)</label>
+    </div>
+    <div id="points"></div>
+  </section>
+
+  <section id="the" hidden>
+    <div class="toolbar">
+      <label><input type="radio" name="dir" value="jv" checked> Nhật → Việt</label>
+      <label><input type="radio" name="dir" value="vj"> Việt → Nhật</label>
+      <label><input type="checkbox" id="furi2" checked> Hiện furigana</label>
+    </div>
+    <div class="deck">
+      <div class="card" id="card" tabindex="0"></div>
+      <div class="count" id="cardCount"></div>
+      <div class="ctrl">
+        <button class="btn alt" id="prev">← Trước</button>
+        <button class="btn" id="flip">Lật thẻ</button>
+        <button class="btn alt" id="next">Sau →</button>
+        <button class="btn alt" id="say">🔊 Nghe</button>
+        <button class="btn alt" id="shuf">🔀 Trộn</button>
+      </div>
+      <div class="small">Phím tắt: ← → để chuyển thẻ, phím cách để lật.</div>
+    </div>
+  </section>
+
+  <section id="tn" hidden>
+    <p class="small">Câu hỏi do người soạn tạo ra dựa trên nội dung giải thích và ví dụ trong sách.</p>
+    <div id="quiz"></div>
+  </section>
+</main>
+
+<script>
+// ---------- Dữ liệu (nguyên văn sách, tr. 18, 20–21) ----------
+// {漢字|かな} = furigana
+const EX = {
+  1: { lines: [["それは {辞書|じしょ}ですか。", "Đó có phải là quyển từ điển không?"]] },
+  2: { lines: [["これは だれの {傘|かさ}ですか。", "Đây là cái ô của ai?"]] },
+  3: { lines: [["この {本|ほん}は わたしのです。", "Quyển sách này là của tôi."]] },
+  4: { lines: [["あの {方|かた}は どなたですか。", "Vị kia là ai?"]] },
+  5: { lines: [["それは {辞書|じしょ}ですか。", "Đó có phải là quyển từ điển không?"], ["……はい、そうです。", "…Vâng, phải."]] },
+  6: { lines: [["それは ミラーさんのですか。", "Cái đó có phải là của anh Miller không?"], ["……いいえ、{違|ちが}います。", "…Không, không phải."]] },
+  7: { lines: [["それは シャープペンシルですか。", "Đó có phải là bút chì kim không?"], ["……いいえ、ボールペンです。", "…Không, là bút bi."]] },
+  8: { lines: [["これは「9」ですか、「7」ですか。", "Đây là “9” hay “7”?"], ["……「9」です。", "…Là “9”."]] },
+  9: { lines: [["これは コンピューターの {本|ほん}です。", "Đây là quyển sách về máy vi tính."]] },
+  10: { lines: [["これは わたしの {本|ほん}です。", "Đây là quyển sách của tôi."]] },
+  11: { lines: [["あれは だれの かばんですか。", "Kia là cái cặp sách của ai?"], ["……{佐藤|さとう}さんのです。", "…Của anh/chị Sato."]] },
+  12: { lines: [["この かばんは あなたのですか。", "Cái cặp sách này có phải là của anh/chị không?"], ["……いいえ、わたしのじゃ ありません。", "…Không, không phải là của tôi."]] },
+  13: { lines: [["ミラーさんは IMCの {社員|しゃいん}ですか。", "Anh Miller có phải là nhân viên công ty IMC không?"], ["……はい、IMCの {社員|しゃいん}です。", "…Vâng, anh ấy là nhân viên công ty IMC."], ["×　はい、IMCの です。", ""]] },
+  14: { lines: [["この {傘|かさ}は あなたのですか。", "Cái ô này có phải là của anh không?"], ["……いいえ、{違|ちが}います。シュミットさんのです。", "…Không, không phải. Của anh Schmidt."], ["そうですか。", "Thế à."]] },
+};
+const CIRC = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫", "⑬", "⑭"];
+const PATTERNS = [
+  ["これは {辞書|じしょ}です。", "Đây là quyển từ điển."],
+  ["それは わたしの {傘|かさ}です。", "Đó là cái ô của tôi."],
+  ["この {本|ほん}は わたしのです。", "Quyển sách này là của tôi."],
+];
+const KOSOA = `<div class="kosoa">
+  <div><b class="jp">これ</b><span class="jp">この かばん</span><small>vật ở gần người nói</small></div>
+  <div><b class="jp">それ</b><span class="jp">その かばん</span><small>vật ở gần người nghe</small></div>
+  <div><b class="jp">あれ</b><span class="jp">あの かばん</span><small>vật ở xa cả hai</small></div></div>`;
+const POINTS = [
+  { t: "これ／それ／あれ", parts: [
+    { p: "これ, それ, あれ là những từ chỉ vật và hoạt động như những danh từ.<br>これ dùng để chỉ một vật ở gần người nói<br>それ dùng để chỉ một vật ở gần người nghe<br>あれ dùng để chỉ một vật ở xa cả người nói và người nghe.", ex: [1, 2] } ] },
+  { t: "この Danh từ／その Danh từ／あの Danh từ", parts: [
+    { p: "この, その, あの được sử dụng bổ nghĩa cho danh từ.", ex: [3, 4], html: KOSOA } ] },
+  { t: "そうです", parts: [
+    { p: "Trong câu danh từ, để trả lời khẳng định cho câu hỏi đúng hay sai thì bằng cách dùng そう có thể trả lời はい、そうです.", ex: [5] },
+    { p: "Trường hợp trả lời phủ định thì việc dùng そう để trả lời là không thông dụng, mà thay vào đó người ta thường sử dụng ちがいます (sai/không phải) hoặc kết quả đúng để trả lời.", ex: [6, 7] } ] },
+  { t: "～か、～か", parts: [
+    { p: "Đây là mẫu câu nghi vấn sắp xếp từ 2 câu nghi vấn trở lên với nhau và bắt (người nghe) lựa chọn nội dung đúng. Khi trả lời không dùng はい hay いいえ mà nói nguyên câu đã lựa chọn.", ex: [8] } ] },
+  { t: "Danh từ<sub>1</sub> の Danh từ<sub>2</sub>", parts: [
+    { p: "Ở Bài 1 chúng ta đã học khi Danh từ<sub>1</sub> bổ nghĩa cho Danh từ<sub>2</sub>, thì trợ từ の được dùng giữa Danh từ<sub>1</sub> và Danh từ<sub>2</sub>. Ở bài này chúng ta sẽ học những cách sử dụng khác của の như sau:" },
+    { h: "1) Danh từ<sub>1</sub> giải thích nội dung Danh từ<sub>2</sub> là nói về cái gì", p: "", ex: [9] },
+    { h: "2) Danh từ<sub>1</sub> biểu thị chủ sở hữu của Danh từ<sub>2</sub>", p: "", ex: [10] } ] },
+  { t: "の với vai trò thay thế cho danh từ", parts: [
+    { p: "Trợ từ の này được sử dụng thay cho danh từ (ở ví dụ ⑪ là từ かばん) đã xuất hiện ở trước. Khi の được đặt ở sau danh từ (さとうさん) như ở ví dụ ⑪, thì nó tương tự như hình thức lược Danh từ<sub>2</sub> (かばん) trong cấu trúc Danh từ<sub>1</sub> の Danh từ<sub>2</sub> (さとうさんの かばん). の chỉ được dùng thay thế cho danh từ chỉ vật chứ không dùng cho danh từ chỉ người.", ex: [11, 12, 13] } ] },
+  { t: "お～", parts: [
+    { p: "お đi cùng danh từ và có chức năng biểu thị tính lịch sự. (Ví dụ: ［お］みやげ, ［お］さけ)" } ] },
+  { t: "そうですか", parts: [
+    { p: "Khi người nói tiếp nhận được thông tin mới nào đó và để bày tỏ là đã hiểu thì sử dụng biểu hiện này. Phát âm với giọng thấp.", ex: [14] } ] },
+];
+
+// ---------- Tiện ích ----------
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ruby = (s) => esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
+const plain = (s) => s.replace(/\{([^|}]+)\|([^}]+)\}/g, "$1");
+const kana = (s) => s.replace(/\{([^|}]+)\|([^}]+)\}/g, "$2");
+const jpWrap = (html) => html.replace(/([　-ヿ一-鿿＀-￯]+)/g, '<span class="jp">$1</span>');
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let jaVoice = null;
+function loadVoice() { const v = speechSynthesis.getVoices(); jaVoice = v.find((x) => x.lang && x.lang.startsWith("ja")) || null; }
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(kana(text).replace(/[［］：]/g, " "));
+  u.lang = "ja-JP"; u.rate = 0.85; if (jaVoice) u.voice = jaVoice;
+  try { speechSynthesis.speak(u); } catch (e) {}
+}
+
+// ---------- Lý thuyết ----------
+function exHTML(n, label) {
+  const e = EX[n];
+  const lines = e.lines.map(([j, v]) => `<div class="j">${ruby(j)}</div><div class="v">${esc(v)}</div>`).join("");
+  const all = e.lines.map((l) => l[0]).join("。");
+  return `<div class="ex"><span class="n">${label || CIRC[n]}</span><div class="lines">${lines}</div><button class="speak" title="Nghe" data-say="${esc(all)}">🔊</button></div>`;
+}
+function renderPoints() {
+  let h = "";
+  POINTS.forEach((pt, i) => {
+    h += `<div class="point"><h2><span class="num">${i + 1}</span><span>${jpWrap(pt.t)}</span></h2>`;
+    pt.parts.forEach((pa) => {
+      if (pa.h) h += `<h3>${jpWrap(pa.h)}</h3>`;
+      if (pa.p) h += `<p>${jpWrap(pa.p)}</p>`;
+      if (pa.html) h += pa.html;
+      (pa.ex || []).forEach((n) => (h += exHTML(n)));
+      if (pa.note) h += `<div class="note"><b>[Chú ý]</b> ${jpWrap(pa.note)}</div>`;
+    });
+    h += `</div>`;
+  });
+  h += `<div class="point patterns"><h2><span class="num">文</span><span>Mẫu câu Bài 2</span></h2>`;
+  PATTERNS.forEach(([j, v], i) => {
+    h += `<div class="ex" style="background:#fff"><span class="n">${i + 1}.</span><div class="lines"><div class="j">${ruby(j)}</div><div class="v">${esc(v)}</div></div><button class="speak" title="Nghe" data-say="${esc(j)}">🔊</button></div>`;
+  });
+  h += `</div>`;
+  document.getElementById("points").innerHTML = h;
+}
+renderPoints();
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-say]");
+  if (b) { e.stopPropagation(); speak(b.dataset.say); return; }
+  const v = e.target.closest(".ex .v");
+  if (v && document.body.classList.contains("hidevn")) v.classList.toggle("peek");
+});
+document.getElementById("furi").onchange = (e) => { document.body.classList.toggle("nofuri", !e.target.checked); document.getElementById("furi2").checked = e.target.checked; };
+document.getElementById("furi2").onchange = (e) => { document.body.classList.toggle("nofuri", !e.target.checked); document.getElementById("furi").checked = e.target.checked; };
+document.getElementById("hidevn").onchange = (e) => document.body.classList.toggle("hidevn", e.target.checked);
+
+// ---------- Tabs ----------
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main section").forEach((s) => (s.hidden = s.id !== b.dataset.tab));
+}));
+
+// ---------- Thẻ ghi nhớ ----------
+const CARDS = [];
+PATTERNS.forEach(([j, v], i) => CARDS.push({ tag: "Mẫu câu " + (i + 1), j, v }));
+Object.keys(EX).forEach((n) => {
+  const e = EX[n];
+  CARDS.push({ tag: "Ví dụ " + CIRC[n], j: e.lines.map((l) => l[0]).join("\n"), v: e.lines.map((l) => l[1]).join("\n") });
+});
+let order = CARDS.map((_, i) => i), pos = 0, flipped = false;
+const cardEl = document.getElementById("card");
+const dir = () => document.querySelector("input[name=dir]:checked").value;
+function renderCard() {
+  const c = CARDS[order[pos]];
+  const showJ = (dir() === "jv") !== flipped;
+  const body = showJ ? c.j.split("\n").map((l) => `<div class="j">${ruby(l)}</div>`).join("")
+                     : c.v.split("\n").map((l) => `<div>${esc(l)}</div>`).join("");
+  cardEl.className = "card" + (flipped ? " back" : "");
+  cardEl.innerHTML = `<span class="tag">${c.tag}</span><div class="face">${body}</div><span class="hint">${flipped ? "Mặt sau" : "Bấm để lật"}</span>`;
+  document.getElementById("cardCount").textContent = `${pos + 1} / ${CARDS.length}`;
+  document.getElementById("prev").disabled = pos === 0;
+  document.getElementById("next").disabled = pos === CARDS.length - 1;
+}
+const flip = () => { flipped = !flipped; renderCard(); };
+const go = (d) => { const p = pos + d; if (p < 0 || p >= CARDS.length) return; pos = p; flipped = false; renderCard(); };
+cardEl.onclick = flip;
+document.getElementById("flip").onclick = flip;
+document.getElementById("prev").onclick = () => go(-1);
+document.getElementById("next").onclick = () => go(1);
+document.getElementById("shuf").onclick = () => { order = shuffle(order); pos = 0; flipped = false; renderCard(); };
+document.getElementById("say").onclick = () => speak(CARDS[order[pos]].j.replace(/\n/g, "。"));
+document.querySelectorAll("input[name=dir]").forEach((r) => (r.onchange = () => { flipped = false; renderCard(); }));
+document.addEventListener("keydown", (e) => {
+  if (document.getElementById("the").hidden) return;
+  if (e.key === "ArrowLeft") go(-1);
+  else if (e.key === "ArrowRight") go(1);
+  else if (e.key === " ") { e.preventDefault(); flip(); }
+});
+renderCard();
+
+// ---------- Trắc nghiệm ----------
+// a = đáp án đúng (đặt đầu mảng, sẽ được trộn khi hiển thị); why = giải thích theo sách
+const QS = [
+  { s: "Từ nào dùng để chỉ một vật ở gần người nói?", o: ["これ", "それ", "あれ", "この"], why: "これ dùng để chỉ một vật ở gần người nói (Điểm 1)." },
+  { s: "Từ nào dùng để chỉ một vật ở gần người nghe?", o: ["それ", "これ", "あれ", "その"], why: "それ dùng để chỉ một vật ở gần người nghe (Điểm 1)." },
+  { s: "Từ nào dùng để chỉ một vật ở xa cả người nói và người nghe?", o: ["あれ", "それ", "これ", "あの"], why: "あれ dùng để chỉ một vật ở xa cả người nói và người nghe (Điểm 1)." },
+  { s: "Điền từ thích hợp: “Quyển sách này là của tôi.”", j: "（　）{本|ほん}は わたしのです。", o: ["この", "これ", "それ", "あれ"], why: "この, その, あの được sử dụng bổ nghĩa cho danh từ (Điểm 2, ví dụ ③)." },
+  { s: "この, その, あの được dùng để làm gì?", o: ["Bổ nghĩa cho danh từ", "Đứng một mình thay cho danh từ", "Tạo câu hỏi", "Biểu thị tính lịch sự"], why: "Theo sách (Điểm 2): この, その, あの được sử dụng bổ nghĩa cho danh từ." },
+  { s: "Hỏi: それは 辞書ですか。 Đúng là từ điển. Câu trả lời đúng là:", o: ["はい、そうです。", "いいえ、そうです。", "はい、違います。", "そうですか。"], why: "Trả lời khẳng định câu hỏi đúng/sai bằng はい、そうです (Điểm 3, ví dụ ⑤)." },
+  { s: "Hỏi: それは ミラーさんのですか。 Không phải của anh Miller. Cách trả lời thông dụng là:", o: ["いいえ、{違|ちが}います。", "いいえ、そうです。", "はい、{違|ちが}います。", "そうですか。"], why: "Trả lời phủ định thường dùng ちがいます hoặc nói kết quả đúng, không dùng そう (Điểm 3, ví dụ ⑥)." },
+  { s: "Hỏi: これは「9」ですか、「7」ですか。 Câu trả lời đúng là:", o: ["……「9」です。", "……はい、「9」です。", "……いいえ、「7」です。", "……そうです。"], why: "Với câu hỏi lựa chọn, không dùng はい hay いいえ mà nói nguyên câu đã lựa chọn (Điểm 4, ví dụ ⑧)." },
+  { s: "Khi trả lời câu hỏi lựa chọn ～か、～か:", o: ["Không dùng はい hay いいえ, mà nói nguyên câu đã lựa chọn", "Bắt đầu bằng はい", "Bắt đầu bằng いいえ", "Trả lời bằng そうです"], why: "Theo sách (Điểm 4)." },
+  { s: "Điền trợ từ thích hợp: “Đây là quyển sách về máy vi tính.”", j: "これは コンピューター（　）{本|ほん}です。", o: ["の", "は", "も", "か"], why: "Danh từ₁ の Danh từ₂: Danh từ₁ giải thích nội dung Danh từ₂ là nói về cái gì (Điểm 5, ví dụ ⑨)." },
+  { s: "Trong これは わたしの 本です。, の biểu thị điều gì?", o: ["Danh từ₁ là chủ sở hữu của Danh từ₂", "Danh từ₁ là nội dung của Danh từ₂", "Câu hỏi", "Sự lựa chọn"], why: "Danh từ₁ biểu thị chủ sở hữu của Danh từ₂ (Điểm 5, ví dụ ⑩)." },
+  { s: "Hỏi: あれは だれの かばんですか。 Cái cặp đó của Sato. Câu trả lời đúng là:", o: ["……{佐藤|さとう}さんのです。", "……{佐藤|さとう}さんです。", "……{佐藤|さとう}さんのですか。", "……{佐藤|さとう}さんも です。"], why: "の thay thế cho danh từ đã xuất hiện trước (かばん) (Điểm 6, ví dụ ⑪)." },
+  { s: "Hỏi: ミラーさんは IMCの 社員ですか。 Câu trả lời đúng là:", o: ["……はい、IMCの {社員|しゃいん}です。", "……はい、IMCの です。", "……はい、IMCです。", "……はい、そうですか。"], why: "の chỉ được dùng thay thế cho danh từ chỉ vật, không dùng cho danh từ chỉ người (社員) (Điểm 6, ví dụ ⑬)." },
+  { s: "Trợ từ の với vai trò thay thế cho danh từ chỉ được dùng cho:", o: ["Danh từ chỉ vật", "Danh từ chỉ người", "Cả người và vật", "Từ nghi vấn"], why: "Theo sách (Điểm 6): chỉ dùng cho danh từ chỉ vật, không dùng cho danh từ chỉ người." },
+  { s: "お đi cùng danh từ (ví dụ ［お］みやげ) có chức năng gì?", o: ["Biểu thị tính lịch sự", "Biểu thị câu hỏi", "Biểu thị sở hữu", "Biểu thị phủ định"], why: "Theo sách (Điểm 7): お đi cùng danh từ và có chức năng biểu thị tính lịch sự." },
+  { s: "そうですか được dùng khi nào?", o: ["Khi tiếp nhận được thông tin mới và để bày tỏ là đã hiểu", "Khi muốn hỏi lại cho chắc chắn", "Khi trả lời phủ định", "Khi trả lời câu hỏi lựa chọn"], why: "Theo sách (Điểm 8, ví dụ ⑭)." },
+  { s: "そうですか (bày tỏ đã hiểu) được phát âm thế nào?", o: ["Với giọng thấp", "Với giọng cao hơn ở cuối câu", "Kéo dài か", "Nhấn mạnh そう"], why: "Theo sách (Điểm 8): phát âm với giọng thấp." },
+];
+let qs = [], qi = 0, score = 0, wrong = [];
+function startQuiz() {
+  qs = shuffle(QS).map((q) => ({ ...q, opts: shuffle(q.o), ans: q.o[0] }));
+  qi = 0; score = 0; wrong = [];
+  renderQ();
+}
+function optHTML(t) { return /[぀-ヿ一-鿿]/.test(t) ? `<span class="jp">${ruby(t)}</span>` : jpWrap(esc(t)); }
+function renderQ() {
+  const box = document.getElementById("quiz");
+  if (qi >= qs.length) {
+    const pct = Math.round((score / qs.length) * 100);
+    const msg = pct === 100 ? "Tuyệt vời! 🎉" : pct >= 70 ? "Tốt lắm! Ôn lại vài câu sai nhé." : "Hãy xem lại phần Lý thuyết rồi làm lại nhé.";
+    box.innerHTML = `<div class="result"><div class="big">${score}/${qs.length}</div><div>${msg}</div>
+      ${wrong.length ? `<div class="review"><b>Các câu cần xem lại:</b>${wrong.map((w) => `<div>${jpWrap(esc(w.s))} ${w.j ? `<span class="jp">${ruby(w.j)}</span>` : ""}<br>✔ Đáp án: ${optHTML(w.ans)}<br><span class="small">${jpWrap(esc(w.why))}</span></div>`).join("")}</div>` : ""}
+      <p><button class="btn" id="again">Làm lại (trộn câu)</button></p></div>`;
+    document.getElementById("again").onclick = startQuiz;
+    return;
+  }
+  const q = qs[qi];
+  box.innerHTML = `<div class="q"><div class="meta"><span>Câu ${qi + 1} / ${qs.length}</span><span>Đúng: ${score}</span></div>
+    <div class="bar"><i style="width:${(qi / qs.length) * 100}%"></i></div>
+    <div class="stem">${jpWrap(esc(q.s))}${q.j ? `<span class="j">${ruby(q.j)}</span>` : ""}</div>
+    <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(65 + k)}. ${optHTML(o)}</button>`).join("")}</div>
+    <div id="after"></div></div>`;
+  box.querySelectorAll(".opt").forEach((b) => (b.onclick = () => answer(+b.dataset.k)));
+}
+function answer(k) {
+  const q = qs[qi], chosen = q.opts[k], ok = chosen === q.ans;
+  if (ok) score++; else wrong.push(q);
+  document.querySelectorAll(".opt").forEach((b) => {
+    b.disabled = true;
+    const t = q.opts[+b.dataset.k];
+    if (t === q.ans) b.classList.add("ok");
+    else if (+b.dataset.k === k) b.classList.add("bad");
+  });
+  document.getElementById("after").innerHTML = `<div class="explain"><b class="${ok ? "ok" : "bad"}">${ok ? "✔ Chính xác!" : "✘ Chưa đúng."}</b> ${jpWrap(esc(q.why))}</div>
+    <p style="text-align:right;margin:14px 0 0"><button class="btn" id="nextQ">${qi + 1 < qs.length ? "Câu tiếp →" : "Xem kết quả"}</button></p>`;
+  document.getElementById("nextQ").onclick = () => { qi++; renderQ(); };
+  document.getElementById("nextQ").focus();
+}
+startQuiz();
+</script>
+</body>
+</html>
