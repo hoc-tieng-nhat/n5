@@ -14,7 +14,7 @@
 //       business-bai1.html     → Tiếng Nhật Business
 //       hantu-bai1.html        → Hán tự
 //
-//  Số bài lấy từ chữ "bai" + số trong tên file (bai3 → Bài 3).
+//  Số bài lấy từ chữ "bai" hoặc "unit" + số trong tên file (bai3 → Bài 3, unit2 → Unit 2).
 //  Tên hiển thị lấy từ <title> của file; dòng mô tả lấy từ
 //  <meta name="description" content="..."> nếu có.
 // =====================================================================
@@ -44,7 +44,7 @@ const CATS = [
 ];
 
 // Dự phòng khi không đọc được danh sách từ GitHub (mất mạng, vượt giới hạn…)
-const FALLBACK = ["bai1.html", "bai2.html", "bai1-tuvung.html"];
+const FALLBACK = ["bai1.html", "bai2.html", "bai1-tuvung.html", "hantu-unit1.html"];
 
 // Mô tả cho các trang cũ chưa có <meta name="description">
 const DESC = {
@@ -67,7 +67,8 @@ function classify(file) {
   if (/^bai\d+\.html$/.test(f)) return { track, cat: "nguphap" }; // trang ngữ pháp kiểu cũ
   return null;
 }
-const lessonNo = (file) => { const m = file.toLowerCase().match(/bai[-_]?(\d+)/); return m ? +m[1] : null; };
+const lessonNo = (file) => { const m = file.toLowerCase().match(/(?:bai|unit)[-_]?(\d+)/); return m ? +m[1] : null; };
+const numLabel = (file) => (/unit/i.test(file) ? "Unit " : "Bài ");
 
 async function listFiles() {
   const KEY = "jwh-files-v1";
@@ -113,7 +114,7 @@ const cleanTitle = (t) => t.replace(/\s*[–-]\s*Minna no Nihongo\s*$/i, "").rep
 const trackOf = (id) => TRACKS.find((t) => t.id === id);
 const card = (p, color, icon) => `<a class="lesson" href="${esc(p.file)}">
   <span class="no" style="background:${color}">${p.n ?? icon}</span>
-  <span><h3>${p.n ? "Bài " + p.n : esc(cleanTitle(p.title) || p.file)}</h3><p>${esc(p.desc || cleanTitle(p.title))}</p></span></a>`;
+  <span><h3>${p.n ? numLabel(p.file) + p.n : esc(cleanTitle(p.title) || p.file)}</h3><p>${esc(p.desc || cleanTitle(p.title))}</p></span></a>`;
 
 const css = `
   .lnav { max-width: 960px; margin: 0 auto; padding: 14px 24px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; }
