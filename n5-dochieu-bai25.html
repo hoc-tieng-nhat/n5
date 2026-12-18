@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc hiểu – 将来は…</title>
+<meta name="description" content="将来は… · từ vựng · bài đọc có dịch · bài tập">
+<style>
+  :root {
+    --ink: #1F2430; --red: #B23A2E; --pine: #2E5E4E; --slate: #5B6475;
+    --tint: #F5EEEE; --tint2: #E3ECE8; --line: #E6E1E1; --gold: #C99A3B;
+    --jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Arial, var(--jp); color: var(--ink); background: #fff; line-height: 1.6; }
+  .jp { font-family: var(--jp); }
+  header { padding: 18px 24px 0; max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+  .sun { width: 56px; height: 56px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 26px; flex: none; }
+  h1 { font-size: 26px; margin: 0; }
+  header p { margin: 0; color: var(--slate); font-size: 14px; }
+  nav { max-width: 960px; margin: 20px auto 0; padding: 0 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button { border: 0; background: var(--tint); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-size: 15px; cursor: pointer; font-weight: 600; }
+  nav button.on { background: var(--ink); color: #fff; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 24px 60px; }
+  section[hidden] { display: none; }
+  .toolbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 4px 0 16px; color: var(--slate); font-size: 14px; }
+  .toolbar label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  ruby rt { font-size: 0.5em; color: var(--slate); }
+  body.nofuri ruby rt { visibility: hidden; }
+
+  /* Lý thuyết */
+  .point { border-radius: 14px; background: var(--tint); padding: 20px 22px; margin-bottom: 18px; }
+  .point h2 { margin: 0 0 10px; font-size: 21px; display: flex; gap: 12px; align-items: center; }
+  .num { width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; display: inline-grid; place-items: center; font-size: 16px; flex: none; }
+  .point h3 { font-size: 16px; color: var(--red); margin: 16px 0 4px; }
+  .point p { margin: 4px 0 8px; }
+  .ex { background: #fff; border-radius: 10px; padding: 10px 14px; margin: 8px 0; display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 10px; align-items: start; }
+  .ex .n { color: var(--pine); font-weight: 700; font-size: 18px; }
+  .ex .lines div.j { font-family: var(--jp); font-size: 19px; }
+  .ex .lines div.v { color: var(--slate); font-size: 15px; font-style: italic; margin-bottom: 4px; }
+  body.hidevn .ex .lines div.v { filter: blur(5px); cursor: pointer; }
+  body.hidevn .ex .lines div.v.peek { filter: none; }
+  .note { border-left: 0; background: #fff; border-radius: 10px; padding: 8px 14px; margin-top: 8px; }
+  .note b { color: var(--red); }
+  .speak { border: 0; background: var(--tint2); color: var(--pine); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font-size: 15px; }
+  .patterns .ex { background: var(--tint); }
+
+  /* Thẻ */
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .card { width: 100%; max-width: 680px; min-height: 260px; border-radius: 18px; background: var(--tint); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 28px; cursor: pointer; user-select: none; position: relative; }
+  .card.back { background: var(--tint2); }
+  .card .tag { position: absolute; top: 14px; left: 18px; font-size: 13px; color: var(--slate); }
+  .card .face { font-size: 24px; }
+  .card .face .j { font-family: var(--jp); font-size: 26px; }
+  .card .hint { position: absolute; bottom: 12px; font-size: 13px; color: var(--slate); }
+  .ctrl { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .btn { border: 0; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 15px; cursor: pointer; }
+  .btn.alt { background: var(--tint); color: var(--ink); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .count { color: var(--slate); font-size: 14px; }
+
+  /* Trắc nghiệm */
+  .q { border-radius: 14px; background: var(--tint); padding: 22px; }
+  .q .meta { color: var(--slate); font-size: 14px; display: flex; justify-content: space-between; }
+  .bar { height: 6px; background: #fff; border-radius: 9px; margin: 8px 0 16px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--pine); width: 0; transition: width .3s; }
+  .q .stem { font-size: 18px; margin-bottom: 14px; }
+  .q .stem .j { font-family: var(--jp); font-size: 22px; display: block; margin-top: 6px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { text-align: left; border: 2px solid transparent; background: #fff; border-radius: 10px; padding: 12px 16px; font-size: 17px; cursor: pointer; font-family: inherit; color: inherit; }
+  .opt:hover:not(:disabled) { border-color: var(--line); }
+  .opt.ok { border-color: var(--pine); background: var(--tint2); }
+  .opt.bad { border-color: var(--red); background: #F6DEDB; }
+  .opt:disabled { cursor: default; }
+  .explain { margin-top: 14px; background: #fff; border-radius: 10px; padding: 12px 16px; font-size: 15px; }
+  .explain b.ok { color: var(--pine); } .explain b.bad { color: var(--red); }
+  .result { text-align: center; padding: 30px 20px; border-radius: 14px; background: var(--tint); }
+  .result .big { font-size: 56px; font-weight: 700; color: var(--red); }
+  .review { text-align: left; margin-top: 18px; }
+  .review div { background: #fff; border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 15px; }
+  .small { font-size: 13px; color: var(--slate); }
+  @media (max-width: 600px) { .card .face .j { font-size: 21px; } h1 { font-size: 21px; } }
+
+  /* Từ vựng */
+  .grp { margin-bottom: 26px; }
+  .grp h2 { font-size: 20px; margin: 0 0 10px; display: flex; gap: 12px; align-items: center; }
+  table.voc { width: 100%; table-layout: fixed; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+  table.voc th { background: var(--ink); color: #fff; text-align: left; padding: 9px 12px; font-size: 14px; }
+  table.voc td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.voc tr:nth-child(even) td { background: var(--tint); }
+  td.k { font-family: var(--jp); font-size: 19px; }
+  td.h { font-family: var(--jp); font-size: 19px; color: var(--red); white-space: nowrap; }
+  td.m { font-size: 15px; }
+  table.voc th:nth-child(1) { width: 27%; } table.voc th:nth-child(2) { width: 21%; } table.voc th:nth-child(4) { width: 56px; }
+  td.s { text-align: center; }
+  body.hidekana td.k span, body.hidevn td.m span, body.hidekanji td.h span { filter: blur(6px); cursor: pointer; }
+  td.peek span { filter: none !important; }
+  .card .face .big { font-family: var(--jp); font-size: 34px; }
+  .card .face .sub { font-family: var(--jp); font-size: 20px; color: var(--slate); margin-top: 6px; }
+  .card .face .vn { font-size: 22px; }
+  .pick { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pick select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); }
+  @media (max-width: 600px) { table.voc th:nth-child(1) { width: 30%; } table.voc th:nth-child(2) { width: 22%; } table.voc th:nth-child(4) { width: 44px; } table.voc td { padding: 8px 6px; overflow-wrap: anywhere; } td.h { white-space: normal; } td.m { font-size: 14px; } td.k, td.h { font-size: 17px; } .card .face .big { font-size: 27px; } }
+
+  /* Hội thoại Bài 1 */
+  .part { font-size: 22px; margin: 34px 0 12px; display: flex; gap: 12px; align-items: center; scroll-margin-top: 70px; }
+  .part:first-of-type { margin-top: 8px; }
+  .part .tag { background: var(--ink); color: #fff; border-radius: 8px; padding: 2px 12px; font-size: 18px; font-family: var(--jp); }
+  .part .vi { font-size: 16px; color: var(--slate); font-weight: 500; }
+  .jumps { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; }
+  .jumps a { text-decoration: none; background: var(--tint); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: var(--jp); font-size: 15px; }
+  .sent { background: var(--tint); border-radius: 12px; padding: 10px 14px; margin: 8px 0; display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 10px; align-items: start; }
+  .sent .n { color: var(--red); font-weight: 700; font-size: 18px; }
+  .sent .j { font-family: var(--jp); font-size: 20px; line-height: 2.1; }
+  .sent .j .alt { color: var(--slate); font-size: 16px; margin-left: 10px; }
+  .v { color: var(--slate); font-style: italic; font-size: 15px; margin-bottom: 4px; }
+  body.hidevn .v { filter: blur(5px); cursor: pointer; }
+  body.hidevn .v.peek { filter: none; }
+  .kaiwa { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+  .kaiwa img { width: 100%; height: auto; border-radius: 12px; }
+  .ktitle { font-family: var(--jp); font-size: 24px; color: var(--red); font-weight: 700; margin: 4px 0 2px; }
+  .ktitle small { font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: 15px; color: var(--slate); font-weight: 400; font-style: italic; margin-left: 8px; }
+  .kl { display: grid; grid-template-columns: 92px 1fr auto; gap: 0 10px; padding: 6px 10px; border-radius: 10px; align-items: start; }
+  .kl:nth-child(odd) { background: var(--tint); }
+  .kl .sp { font-family: var(--jp); font-weight: 700; color: var(--pine); line-height: 2.1; }
+  .kl .j { font-family: var(--jp); font-size: 19px; line-height: 2.1; }
+  .kl.cover .j { filter: blur(7px); cursor: pointer; }
+  .kl.cover.peek .j { filter: none; }
+  .kl.playing { outline: 2px solid var(--gold); }
+  .role { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; font-size: 14px; color: var(--slate); }
+  .role select { font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); }
+  .box { background: var(--tint); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+  .box.alt { background: var(--tint2); }
+  .box h4 { margin: 0 0 8px; display: flex; gap: 10px; align-items: center; font-size: 16px; }
+  .sub { overflow-x: auto; }
+  .sub table { border-collapse: collapse; font-family: var(--jp); font-size: 19px; }
+  .sub td { padding: 4px 14px 4px 0; white-space: nowrap; line-height: 2; }
+  .sub tr + tr td { color: var(--red); font-weight: 600; }
+  .sub td.q { outline: 2px solid var(--red); outline-offset: -2px; padding: 2px 10px; color: var(--ink); }
+  .imgw { text-align: center; margin: 6px 0 10px; }
+  .imgw img { max-width: 100%; height: auto; border-radius: 8px; }
+  .ex { background: #fff; }
+  .lines { font-family: var(--jp); font-size: 18px; line-height: 2.1; }
+  .cues { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 20px; font-family: var(--jp); font-size: 18px; line-height: 2.1; color: var(--red); margin-top: 4px; }
+  .cues.short { grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 36px; }
+  .reveal { border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px; margin-top: 8px; }
+  .answers { margin-top: 8px; background: #fff; border-radius: 10px; padding: 8px 12px; }
+  .answers[hidden] { display: none; }
+  .answers div { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; font-family: var(--jp); font-size: 17px; line-height: 2.1; color: var(--pine); align-items: start; }
+  .answers b { color: var(--red); }
+  .cdlg { display: grid; grid-template-columns: 1fr 260px; gap: 16px; align-items: center; }
+  .cdlg img { width: 100%; height: auto; }
+  .cl { display: grid; grid-template-columns: 40px 1fr; font-family: var(--jp); font-size: 19px; line-height: 2.1; }
+  .cl b { color: var(--pine); }
+  .cl u, .lines u { color: var(--red); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .vars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .vars img { width: 100%; height: auto; background: #fff; border-radius: 8px; }
+  .playall { border: 0; background: var(--pine); color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  @media (max-width: 700px) {
+    .kaiwa, .cdlg { grid-template-columns: 1fr; }
+    .kaiwa img { max-width: 360px; margin: 0 auto; display: block; }
+    .cdlg img { max-width: 260px; margin: 0 auto; display: block; }
+    .kl { grid-template-columns: 70px 1fr auto; }
+    .vars { grid-template-columns: 1fr; }
+    .cues { grid-template-columns: 1fr; }
+    .cues.short { grid-template-columns: repeat(2, auto); }
+    .sent .j, .kl .j { font-size: 17px; }
+  }
+  /* --- Xuống dòng cho chữ dài: không để chữ tràn/chồng lên cột bên cạnh --- */
+  td.h, .sub td { white-space: normal; }
+  td { overflow-wrap: anywhere; }
+  .card .face { max-width: 100%; overflow-wrap: anywhere; }
+  p, li, .note, .opt, .explain, .q .stem, .lines, .review div { min-width: 0; overflow-wrap: anywhere; }
+  table { max-width: 100%; }
+
+  /* Đọc hiểu */
+  .cover-img { display: block; width: 100%; max-width: 420px; max-height: 340px; object-fit: contain; margin: 4px auto 14px; }
+  .para { background: var(--tint); border-radius: 14px; padding: 12px 16px; margin: 12px 0; display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; }
+  .para h3 { margin: 4px 0; font-size: 17px; color: var(--pine); }
+  .para h3 small { color: var(--slate); font-weight: 400; margin-left: 8px; }
+  .ln { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: start; padding: 2px 6px; border-radius: 8px; }
+  .ln .j, .ej { font-family: var(--jp); font-size: 20px; line-height: 2.1; overflow-wrap: anywhere; }
+  .ln.playing { outline: 2px solid var(--gold); }
+  .gram { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .gram .box { margin: 0; min-width: 0; }
+  .gram table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; font-family: var(--jp); font-size: 17px; margin: 8px 0; }
+  .gram td { padding: 4px 10px; border-bottom: 1px solid var(--line); line-height: 2; }
+  .gram td.ar { width: 26px; padding: 0; text-align: center; color: var(--slate); }
+  .gram tr.exc td { color: var(--red); font-weight: 700; }
+  .pat { display: grid; grid-template-columns: 250px 1fr auto; gap: 4px 14px; background: var(--tint); border-radius: 12px; padding: 10px 14px; margin: 8px 0; align-items: center; }
+  .pat b { color: var(--red); font-family: var(--jp); font-size: 17px; line-height: 2; display: block; }
+  .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .vgrid div.w { background: var(--tint); border-radius: 10px; padding: 6px 10px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; min-width: 0; }
+  .vgrid .j { font-family: var(--jp); font-size: 18px; font-weight: 700; line-height: 1.9; overflow-wrap: anywhere; }
+  .vgrid .m { color: var(--slate); font-size: 14px; }
+  .card .face .big { line-height: 2; }
+  .eq { background: var(--tint); border-radius: 14px; padding: 12px 16px; margin: 12px 0; }
+  .eq .pic { display: block; max-width: 100%; width: 320px; height: 220px; object-fit: contain; background: #fff; border-radius: 10px; margin: 6px 0; }
+  .eq .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+  .eq .col { display: grid; gap: 8px; margin: 8px 0; }
+  .eq .row .opt { min-width: 58px; text-align: center; font-size: 20px; padding: 6px 14px; }
+  .eq .col .opt { font-family: var(--jp); line-height: 2; }
+  .eq .opt small { color: var(--slate); font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: 14px; }
+  .eq .why { background: #fff; border-radius: 10px; padding: 8px 14px; margin-top: 8px; }
+  .eq .why .ej { font-size: 18px; color: var(--pine); }
+  .eq .why b.ok { color: var(--pine); } .eq .why b.bad { color: var(--red); }
+  .sample { display: flex; gap: 10px; align-items: baseline; padding: 0 6px; }
+  .sample b { color: var(--red); font-size: 20px; }
+  table.fill { width: 100%; border-collapse: collapse; font-family: var(--jp); font-size: 18px; }
+  table.fill td { border: 1px solid var(--line); padding: 6px 12px; line-height: 2.1; }
+  table.fill td:first-child { background: var(--tint); font-weight: 700; width: 30%; }
+  .note2 { color: var(--slate); font-size: 14px; white-space: pre-line; }
+  [hidden] { display: none !important; }
+  @media (max-width: 700px) {
+    .gram { grid-template-columns: 1fr; } .vgrid { grid-template-columns: 1fr 1fr; } .pat { grid-template-columns: 1fr auto; } .pat > div:first-child { grid-column: 1 / -1; }
+    .ln .j, .ej { font-size: 17px; } .para { grid-template-columns: 1fr; padding: 10px 12px; }
+  }
+  @media (max-width: 430px) { .vgrid { grid-template-columns: 1fr; } }
+  .part .tag ruby rt { color: #EFD9D6; }
+</style>
+</head>
+<body>
+<div id="lessonNav"></div>
+<script src="lessons.js"></script>
+<header>
+  <div class="sun">読</div>
+  <div>
+    <h1>Đọc hiểu · Tương lai thì…</h1>
+    <p class="jp"><ruby>将来<rt>しょうらい</rt></ruby>は…</p>
+  </div>
+</header>
+<nav>
+  <button data-tab="bd" class="on">📖 Bài đọc</button>
+  <button data-tab="tv">🃏 Từ vựng</button>
+  <button data-tab="bt">✏️ Bài tập</button>
+</nav>
+<main>
+  <section id="bd">
+    <div class="toolbar">
+      <label><input type="checkbox" class="furi" checked> Hiện furigana</label>
+      <label><input type="checkbox" id="vn" checked> Hiện câu dịch</label>
+      <button class="playall" id="playAll">▶ Nghe cả bài</button>
+    </div>
+    <div id="coverBox"></div>
+    <h2 class="part"><span class="tag">はじめに</span><span class="vi">Trước khi đọc</span></h2>
+    <div id="warm"></div>
+    <h2 class="part"><span class="tag"><ruby>読<rt>よ</rt></ruby>み<ruby>物<rt>もの</rt></ruby></span><span class="vi">Bài đọc</span></h2>
+    <div id="read"></div>
+    <h2 class="part"><span class="tag"><ruby>文法<rt>ぶんぽう</rt></ruby></span><span class="vi" id="gt"></span></h2>
+    <div class="gram" id="gram"></div>
+    <h2 class="part"><span class="tag"><ruby>文型<rt>ぶんけい</rt></ruby></span><span class="vi">Mẫu câu cần chú ý</span></h2>
+    <div id="pats"></div>
+  </section>
+  <section id="tv" hidden>
+    <div class="toolbar">
+      <label><input type="checkbox" class="furi" checked> Hiện furigana</label>
+      <span class="pick"><select id="dir" aria-label="Chiều thẻ"><option value="jv">Nhật → Việt</option><option value="vj">Việt → Nhật</option></select></span>
+    </div>
+    <div class="deck">
+      <div class="card" id="card"></div>
+      <div class="ctrl"><button class="btn alt" id="prev">← Trước</button><button class="btn" id="flip">Lật thẻ</button><button class="btn alt" id="next">Sau →</button><button class="btn alt" id="shuf">🔀 Trộn</button></div>
+      <div class="count" id="cnt"></div>
+    </div>
+    <h2 class="part"><span class="tag">ことば</span><span class="vi">Danh sách từ</span></h2>
+    <div class="vgrid" id="vlist"></div>
+  </section>
+  <section id="bt" hidden>
+    <div class="toolbar"><label><input type="checkbox" class="furi" checked> Hiện furigana</label></div>
+    <div id="quiz"></div>
+    <div class="result" id="score"></div>
+    <div id="talk"></div>
+  </section>
+</main>
+<script>
+const D = {"n":25,"title":"{将来|しょうらい}は…","yomi":"しょうらいは…","vi":"Tương lai thì…","sun":"将来","warm":[["{将来|しょうらい}　{何|なに}を　したいですか。","Tương lai bạn muốn làm gì?"],["{大学|だいがく}へ　{行|い}かなければ　ならないと　{思|おも}いますか。","Bạn có nghĩ là phải học đại học không?"],["{好|す}きな　ことと　{安定|あんてい}した　{生活|せいかつ}と　どちらが　{大切|たいせつ}ですか。","Việc mình thích và cuộc sống ổn định, bên nào quan trọng hơn?"]],"vocab":[["{将来|しょうらい}","tương lai"],["～{君|くん}","cậu ～ (gọi bạn nam)"],["{同|おな}じ","giống, cùng"],["{高校|こうこう}","trường cấp 3"],["{出|で}ます","tốt nghiệp; ra khỏi"],["{僕|ぼく}","tôi (nam dùng)"],["{引|ひ}っ{越|こ}し","chuyển nhà"],["{働|はたら}きます","làm việc"],["{大学|だいがく}","đại học"],["{見|み}つかります","tìm thấy"],["{意味|いみ}が　ない","không có ý nghĩa"],["{自分|じぶん}","bản thân"],["お{金|かね}","tiền"],["どこか","đâu đó"],["{外国|がいこく}","nước ngoài"],["いろいろ","nhiều thứ"],["{経験|けいけん}します","trải nghiệm"],["ほんとうに","thật sự"],["{経済|けいざい}","kinh tế"],["{音楽|おんがく}","âm nhạc"],["ミュージシャン","nhạc sĩ, nghệ sĩ nhạc"],["{両親|りょうしん}","bố mẹ"],["{考|かんが}えます","suy nghĩ"],["いくら～ても","dù ～ bao nhiêu đi nữa"],["{安定|あんてい}します","ổn định"],["{生活|せいかつ}","cuộc sống"],["{幸|しあわ}せ［な］","hạnh phúc"],["けんかを　します","cãi nhau"],["{劇団|げきだん}","đoàn kịch"],["{入|はい}ります","vào, gia nhập"],["{演劇|えんげき}","kịch, diễn kịch"],["{生活|せいかつ}します","sinh sống"],["きっと","chắc chắn"],["{後悔|こうかい}します","hối hận"],["うち","nhà"],["{一人|ひとり}で","một mình"],["{親|おや}","bố mẹ"],["{苦|くる}しい","khổ, khó khăn"],["{頑張|がんば}ります","cố gắng"],["{役|やく}に　{立|た}ちます","có ích"],["{考|かんが}え{方|かた}","cách suy nghĩ"]],"paras":[{"no":"","name":"Mở đầu","s":[["{山本君|やまもとくん}、{川田君|かわだくん}、{佐藤君|さとうくん}は　{同|おな}じ　{高校|こうこう}を　{出|で}ました。","Yamamoto, Kawada và Sato tốt nghiệp cùng một trường cấp 3."],["そして、{今|いま}……。","Và bây giờ…"]]},{"no":1,"label":"{山本|やまもと}　{一郎|いちろう}","labelVi":"Yamamoto Ichiro","s":[["{僕|ぼく}は　{今|いま}　{小|ちい}さい　{引|ひ}っ{越|こ}しの　{会社|かいしゃ}で　{働|はたら}いて　います。","Hiện giờ tôi làm việc ở một công ty chuyển nhà nhỏ."],["{友達|ともだち}は　みんな　{大学|だいがく}へ　{行|い}きましたが、{僕|ぼく}は　{大学|だいがく}で　{勉強|べんきょう}したい　ことが　{見|み}つかりませんでした。","Bạn bè đều vào đại học, nhưng tôi không tìm thấy điều mình muốn học ở đại học."],["{大学|だいがく}へ　{行|い}っても、{意味|いみ}が　ないと　{思|おも}いました。","Tôi nghĩ có vào đại học cũng không có ý nghĩa."],["{働|はたら}いて、{自分|じぶん}の　お{金|かね}で　{好|す}きな　ことを　したいです。","Tôi muốn đi làm và làm điều mình thích bằng tiền của mình."],["どこか　{外国|がいこく}へ　{行|い}きたいです。","Tôi muốn đi đâu đó ở nước ngoài."],["いろいろ　{経験|けいけん}したら、ほんとうに　したい　ことが　{見|み}つかると　{思|おも}います。","Tôi nghĩ nếu trải nghiệm nhiều thì sẽ tìm ra điều mình thật sự muốn làm."]]},{"no":2,"label":"{川田|かわだ}　{悟|さとる}","labelVi":"Kawada Satoru","s":[["{富士大学|ふじだいがく}で　{経済|けいざい}を　{勉強|べんきょう}して　います。","Tôi đang học kinh tế ở Đại học Fuji."],["ほんとうは　{経済|けいざい}の　{勉強|べんきょう}より　{音楽|おんがく}の　ほうが　{好|す}きだから、ミュージシャンに　なりたいけど……。","Thật ra tôi thích âm nhạc hơn học kinh tế nên muốn trở thành nghệ sĩ nhạc, nhưng mà…"],["でも、{両親|りょうしん}が　{将来|しょうらい}を　{考|かんが}えたら、{大学|だいがく}を　{出|で}なければ　ならないと　{言|い}いました。","Nhưng bố mẹ nói rằng nếu nghĩ đến tương lai thì phải tốt nghiệp đại học."],["{僕|ぼく}も　いくら　{好|す}きな　ことを　しても、{安定|あんてい}した　{生活|せいかつ}が　できなかったら、{幸|しあわ}せに　なる　ことは　できないと　{思|おも}います。","Tôi cũng nghĩ dù làm điều mình thích đến đâu, nếu không có cuộc sống ổn định thì không thể hạnh phúc."]]},{"no":3,"label":"{佐藤|さとう}　{健|けん}","labelVi":"Sato Ken","s":[["{高校|こうこう}を　{出|で}る　とき、{両親|りょうしん}と　けんかを　しました。","Khi tốt nghiệp cấp 3, tôi đã cãi nhau với bố mẹ."],["{僕|ぼく}は　{劇団|げきだん}に　{入|はい}って、{好|す}きな　{演劇|えんげき}を　すると　{言|い}いました。","Tôi nói sẽ vào đoàn kịch và làm kịch, việc mình thích."],["{両親|りょうしん}は　{大学|だいがく}へ　{行|い}かなければ　ならない、{演劇|えんげき}で　{生活|せいかつ}する　ことは　できない、{将来|しょうらい}　きっと　{後悔|こうかい}すると　{言|い}いました。","Bố mẹ nói là phải học đại học, không thể sống bằng nghề kịch, sau này chắc chắn sẽ hối hận."],["{僕|ぼく}は　うちを　{出|で}て、{今|いま}　{一人|ひとり}で　{生活|せいかつ}して　います。","Tôi đã ra khỏi nhà và hiện sống một mình."],["{親|おや}から　お{金|かね}を　もらって　いません。","Tôi không nhận tiền của bố mẹ."],["{生活|せいかつ}は　{苦|くる}しいです。","Cuộc sống khó khăn."],["でも、したい　ことが　ありますから、{苦|くる}しくても、{頑張|がんば}ります。","Nhưng vì có điều muốn làm nên dù khổ tôi vẫn cố gắng."]]}],"grammar":{"title":"～たら và ～ても","cards":[{"h":"～たら：nếu ～ (thể た ＋ ら)","rows":[["{経験|けいけん}します","{経験|けいけん}したら"],["{考|かんが}えます","{考|かんが}えたら"],["できません","できなかったら"]],"exc":[["{親|おや}です","{親|おや}だったら"]],"excNote":"Danh từ và tính từ đuôi な: だったら ({親|おや}だったら có trong phần Ⅱ).","ex":["いろいろ　{経験|けいけん}したら、ほんとうに　したい　ことが　{見|み}つかると　{思|おも}います。","Nếu trải nghiệm nhiều thì sẽ tìm ra điều mình thật sự muốn làm."]},{"h":"～ても：dù ～ (thể て ＋ も)","rows":[["{行|い}きます","{行|い}っても"],["します","いくら～　しても"],["{苦|くる}しいです","{苦|くる}しくても"]],"exc":[],"note":"Tính từ đuôi い: bỏ い thêm くても.\nいくら～ても: dù ～ bao nhiêu đi nữa.","ex":["したい　ことが　ありますから、{苦|くる}しくても、{頑張|がんば}ります。","Vì có điều muốn làm nên dù khổ tôi vẫn cố gắng."]}]},"patterns":[["～たら、～","nếu ～ thì ～","いろいろ　{経験|けいけん}したら、ほんとうに　したい　ことが　{見|み}つかると　{思|おも}います。"],["～ても、～","dù ～ cũng ～","{大学|だいがく}へ　{行|い}っても、{意味|いみ}が　ないと　{思|おも}いました。"],["N1より　N2の　ほうが　A","N2 A hơn N1","{経済|けいざい}の　{勉強|べんきょう}より　{音楽|おんがく}の　ほうが　{好|す}きだから、"],["V なければ　ならない","phải V","{大学|だいがく}を　{出|で}なければ　ならないと　{言|い}いました。"],["～と　{言|い}いました","đã nói rằng ～","{僕|ぼく}は　{劇団|げきだん}に　{入|はい}って、{好|す}きな　{演劇|えんげき}を　すると　{言|い}いました。"],["V たい　こと","điều muốn V","{僕|ぼく}は　{大学|だいがく}で　{勉強|べんきょう}したい　ことが　{見|み}つかりませんでした。"]],"ex":[{"type":"choice","title":"Ⅰ－1　①ですか、②ですか","titleVi":"Chọn ① hay ②","qs":[{"jp":"{山本君|やまもとくん}は　｛　ア　｝で　｛　イ　｝。","vi":"Yamamoto sẽ (イ) bằng (ア).","groups":[[["{自分|じぶん}の　お{金|かね}","tiền của mình"],["{両親|りょうしん}に　もらった　お{金|かね}","tiền bố mẹ cho"]],[["{大学|だいがく}へ　{行|い}きます","vào đại học"],["{外国|がいこく}へ　{行|い}きます","đi nước ngoài"]]],"a":[0,1],"ev":["{働|はたら}いて、{自分|じぶん}の　お{金|かね}で　{好|す}きな　ことを　したいです。","どこか　{外国|がいこく}へ　{行|い}きたいです。"],"evVi":"Muốn làm điều mình thích bằng tiền của mình; muốn đi đâu đó ở nước ngoài."},{"jp":"{川田君|かわだくん}は　｛　　｝の　ほうが　{将来|しょうらい}　{役|やく}に　{立|た}つと　{思|おも}って　います。","vi":"Kawada nghĩ cái nào có ích hơn cho tương lai?","groups":[[["{経済|けいざい}より　{音楽|おんがく}","âm nhạc hơn kinh tế"],["{音楽|おんがく}より　{経済|けいざい}","kinh tế hơn âm nhạc"]]],"a":[1],"ev":["{安定|あんてい}した　{生活|せいかつ}が　できなかったら、{幸|しあわ}せに　なる　ことは　できないと　{思|おも}います。"],"evVi":"Không có cuộc sống ổn định thì không thể hạnh phúc (suy ra: nên cậu chọn học kinh tế)."},{"jp":"{佐藤君|さとうくん}は　{生活|せいかつ}が　｛　　｝。","vi":"Cuộc sống của Sato thế nào?","groups":[[["{苦|くる}しいですから、{後悔|こうかい}して　います","khó khăn nên đang hối hận"],["{苦|くる}しいですが、{後悔|こうかい}して　いません","khó khăn nhưng không hối hận"]]],"a":[1],"ev":["でも、したい　ことが　ありますから、{苦|くる}しくても、{頑張|がんば}ります。"],"evVi":"Vì có điều muốn làm nên dù khổ vẫn cố gắng (suy ra: không hối hận)."}]},{"type":"open","title":"Ⅰ－2　{質問|しつもん}に　{答|こた}えて　ください","titleVi":"Trả lời câu hỏi","qs":[{"jp":"{山本君|やまもとくん}は　どうして　{大学|だいがく}へ　{行|い}きませんでしたか。","vi":"Vì sao Yamamoto không vào đại học?","a":"{大学|だいがく}で　{勉強|べんきょう}したい　ことが　{見|み}つかりませんでしたから。","aVi":"Vì không tìm thấy điều mình muốn học ở đại học.","ev":["{僕|ぼく}は　{大学|だいがく}で　{勉強|べんきょう}したい　ことが　{見|み}つかりませんでした。","{大学|だいがく}へ　{行|い}っても、{意味|いみ}が　ないと　{思|おも}いました。"],"evVi":"Bạn bè đều vào đại học, nhưng tôi không tìm thấy điều mình muốn học ở đại học. Tôi nghĩ có vào đại học cũng không có ý nghĩa."},{"jp":"{川田君|かわだくん}は　どうして　{大学|だいがく}に　{入|はい}りましたか。","vi":"Vì sao Kawada vào đại học?","a":"{両親|りょうしん}が　{大学|だいがく}を　{出|で}なければ　ならないと　{言|い}いましたから。","aVi":"Vì bố mẹ nói là phải tốt nghiệp đại học.","ev":["{両親|りょうしん}が　{将来|しょうらい}を　{考|かんが}えたら、{大学|だいがく}を　{出|で}なければ　ならないと　{言|い}いました。"],"evVi":"Nhưng bố mẹ nói rằng nếu nghĩ đến tương lai thì phải tốt nghiệp đại học."},{"jp":"{佐藤君|さとうくん}は　どうして　{両親|りょうしん}と　けんかを　しましたか。","vi":"Vì sao Sato cãi nhau với bố mẹ?","a":"{佐藤君|さとうくん}は　{演劇|えんげき}を　したいですが、{両親|りょうしん}は　{大学|だいがく}へ　{行|い}かなければ　ならないと　{言|い}いましたから。","aVi":"Vì Sato muốn làm kịch, còn bố mẹ nói là phải học đại học.","ev":["{僕|ぼく}は　{劇団|げきだん}に　{入|はい}って、{好|す}きな　{演劇|えんげき}を　すると　{言|い}いました。","{両親|りょうしん}は　{大学|だいがく}へ　{行|い}かなければ　ならない、"],"evVi":"Tôi nói sẽ vào đoàn kịch và làm kịch, việc mình thích. Bố mẹ nói là phải học đại học, không thể sống bằng nghề kịch, sau này chắc chắn sẽ hối hận."}]}],"talk":[["3{人|にん}の　{考|かんが}え{方|かた}に　ついて　どう　{思|おも}いますか。","Bạn nghĩ gì về cách suy nghĩ của ba người?"],["あなたが　{親|おや}だったら、3{人|にん}に　{何|なん}と　{言|い}いますか。","Nếu là bố mẹ, bạn sẽ nói gì với ba người?"]]};
+const IMG = {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// {漢字|かな} → ruby ; «…» → gạch chân
+const fmt = s => esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>").replace(/«([^»]+)»/g, "<u>$1</u>");
+const plain = s => s.replace(/\{([^|}]+)\|[^}]+\}/g, "$1").replace(/[«»]/g, "");
+const say = s => plain(s).replace(/［[^］]*］/g, m => m.slice(1, -1)).replace(/[→…]/g, "").replace(/^例：/, "");
+let voice = null;
+function pickVoice() { voice = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("ja")) || null; }
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(t, onend) {
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = "ja-JP"; u.rate = 0.85; if (voice) u.voice = voice;
+  if (onend) u.onend = onend;
+  speechSynthesis.speak(u);
+}
+const sbtn = t => `<button class="speak" data-say="${esc(say(t))}" aria-label="Nghe">🔊</button>`;
+const $$ = s => [...document.querySelectorAll(s)];
+const C = "①②③④⑤";
+const strip = s => s.replace(/[～［］｛｝]/g, "").replace("な］", "");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]");
+  if (b) { speechSynthesis.cancel(); speak(b.dataset.say); }
+  const v = e.target.closest(".v");
+  if (v && document.body.classList.contains("hidevn")) v.classList.toggle("peek");
+  const r = e.target.closest(".reveal");
+  if (r) { const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? "Xem đáp án" : "Ẩn đáp án"; }
+});
+$$("nav button[data-tab]").forEach(b => b.onclick = () => {
+  $$("nav button[data-tab]").forEach(x => x.classList.toggle("on", x === b));
+  $$("main > section").forEach(s => s.hidden = s.id !== b.dataset.tab);
+});
+// Bài đọc
+if (D.cover) $("#coverBox").innerHTML = `<img class="cover-img" src="${IMG[D.cover[0]]}" alt="${esc(D.cover[1])}">`;
+const sent = (n, [jp, vi]) => `<div class="sent"><span class="n">${n}</span><div><div class="j">${fmt(jp)}</div><div class="v">${fmt(vi)}</div></div>${sbtn(jp)}</div>`;
+$("#warm").innerHTML = (D.warmImg && (!D.cover || D.warmImg[0] !== D.cover[0]) ? `<img class="cover-img" style="max-width:560px;max-height:420px" src="${IMG[D.warmImg[0]]}" alt="${esc(D.warmImg[1])}">` : "") + D.warm.map((q, i) => sent(i + 1, q)).join("");
+$("#read").innerHTML = D.paras.map((p, i) => { const no = p.no === undefined ? i + 1 : p.no;
+  return `<div class="para"><div>${no === "" ? "" : `<span class="num">${no}</span>`}</div><div>${p.label ? `<h3 class="jp">${fmt(p.label)}<small>${esc(p.labelVi)}</small></h3>` : ""}${p.s.map(([jp, vi]) => `<div class="ln" data-l="${esc(say(jp))}"><div><div class="j">${fmt(jp)}</div><div class="v">${fmt(vi)}</div></div>${sbtn(jp)}</div>`).join("")}</div></div>`; }).join("");
+let playing = false;
+$("#playAll").onclick = () => {
+  const ls = $$(".ln"), clr = () => ls.forEach(l => l.classList.remove("playing")), btn = $("#playAll");
+  speechSynthesis.cancel();
+  if (playing) { playing = false; clr(); btn.textContent = "▶ Nghe cả bài"; return; }
+  playing = true; btn.textContent = "■ Dừng"; let i = 0;
+  const next = () => { clr(); if (!playing) return; if (i >= ls.length) { playing = false; btn.textContent = "▶ Nghe cả bài"; return; }
+    ls[i].classList.add("playing"); speak(ls[i].dataset.l, () => { i++; setTimeout(next, 250); }); };
+  next();
+};
+// Ngữ pháp, mẫu câu
+const G = D.grammar; $("#gt").innerHTML = fmt(G.title);
+$("#gram").innerHTML = G.cards.map((c, i) => `<div class="box ${i ? "alt" : ""}"><h4 class="jp">${fmt(c.h)}</h4><table>${[...c.rows.map(r => [r, ""]), ...(c.exc || []).map(r => [r, "exc"])].map(([r, k]) => `<tr class="${k}"><td>${fmt(r[0])}</td><td class="ar">→</td><td>${fmt(r[1])}</td></tr>`).join("")}</table>
+  ${[c.excNote, c.note].filter(Boolean).map(t => `<div class="note2">${fmt(t)}</div>`).join("")}<div class="ej">${fmt(c.ex[0])} ${sbtn(c.ex[0])}</div><div class="v">${fmt(c.ex[1])}</div></div>`).join("");
+$("#pats").innerHTML = D.patterns.map(([p, m, q]) => `<div class="pat"><div><b>${fmt(p)}</b><span class="small">${fmt(m)}</span></div><div class="ej" style="font-size:18px">${fmt(q)}</div>${sbtn(q)}</div>`).join("");
+// Từ vựng
+$("#vlist").innerHTML = D.vocab.map(([j, v]) => `<div class="w"><div><div class="j">${fmt(j)}</div><div class="m">${fmt(v)}</div></div>${sbtn(strip(j))}</div>`).join("");
+let order = D.vocab.map((_, i) => i), at = 0, back = false;
+function drawCard() {
+  const [j, v] = D.vocab[order[at]], jp = ($("#dir").value === "jv") !== back;
+  $("#card").className = "card" + (back ? " back" : "");
+  $("#card").innerHTML = `<span class="tag">${back ? "Mặt sau" : "Mặt trước"}</span><div class="face">${jp ? `<div class="big">${fmt(j)}</div>${sbtn(strip(j))}` : `<div class="vn">${fmt(v)}</div>`}</div><span class="hint">Bấm để lật thẻ</span>`;
+  $("#cnt").textContent = `${at + 1} / ${order.length}`;
+}
+const go = k => { at = (at + k + order.length) % order.length; back = false; drawCard(); };
+const flip = () => { back = !back; drawCard(); };
+$("#card").onclick = e => { if (!e.target.closest(".speak")) flip(); };
+$("#flip").onclick = flip; $("#prev").onclick = () => go(-1); $("#next").onclick = () => go(1);
+$("#shuf").onclick = () => { for (let i = order.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; } at = 0; back = false; drawCard(); };
+$("#dir").onchange = () => { back = false; drawCard(); };
+drawCard();
+// Bài tập
+const evHtml = q => q.ev.map(e => `<div class="ej">→ ${fmt(e)} ${sbtn(e)}</div>`).join("") + `<div class="small">${fmt(q.evVi)}</div>`;
+let total = 0, right = 0, answered = 0;
+function drawScore() {
+  $("#score").hidden = !total;
+  $("#score").innerHTML = answered < total ? `Đã làm ${answered} / ${total} câu` : `<div class="big">${right} / ${total}</div><p>${right === total ? "Tuyệt vời! Bạn làm đúng hết." : "Xem lại câu trích trong bài ở các câu sai nhé."}</p><button class="btn" id="redo">Làm lại</button>`;
+  if ($("#redo")) $("#redo").onclick = () => { drawQuiz(); $("#quiz").scrollIntoView(); };
+}
+function drawQuiz() {
+  total = right = answered = 0;
+  $("#quiz").innerHTML = D.ex.map((E, ei) => {
+    let h = `<h2 class="part"><span class="jp">${fmt(E.title)}</span><span class="vi">${esc(E.titleVi || "")}</span></h2>`;
+    if (E.type === "ox") h += `<p class="small">Đọc bài rồi chọn ○ nếu câu đúng, × nếu câu sai.</p>` + E.samples.map(([a, jp], i) => `<div class="sample"><span class="jp">${fmt("{例|れい}")}${i + 1}</span><b>${a}</b><span class="ej" style="font-size:18px">${fmt(jp)}</span></div>`).join("");
+    if (E.type === "match") h += `<p class="small">${esc(E.note)}</p><div class="eq"><b class="jp">${fmt(E.sample.label)}（${E.sample.a}）</b><img class="pic" src="${IMG[E.sample.img]}" alt="${esc(E.sample.alt)}"></div>`;
+    if (E.type === "fill") h += `<table class="fill">${E.rows.map(([a, b]) => `<tr><td>${fmt(a)}</td><td>${b.map(fmt).join("<br>")}</td></tr>`).join("")}</table>`;
+    return h + E.qs.map((q, i) => {
+      const id = `${ei}-${i}`;
+      if (E.type === "open" || E.type === "fill") return `<div class="eq open"><div class="ej">${E.type === "fill" ? C[i] : i + 1 + "）"}${fmt(q.jp)}</div><div class="v">${fmt(q.vi)}</div><button class="reveal">Xem đáp án</button><div class="why" hidden><div class="ej" style="color:var(--red);font-weight:700">${fmt(q.a)} ${sbtn(q.a)}</div><div class="small">${fmt(q.aVi)}</div>${evHtml(q)}</div></div>`;
+      total++;
+      let body = "";
+      if (E.type === "ox") body = `<div class="ej">${i + 1}）${fmt(q.jp)}</div><div class="v">${fmt(q.vi)}</div><div class="row" data-g="0">${["○", "×"].map(o => `<button class="opt" data-v="${o}">${o}</button>`).join("")}</div>`;
+      if (E.type === "match") body = `<b class="jp">${q.label}（　）</b><img class="pic" src="${IMG[q.img]}" alt="${esc(q.alt)}"><div class="row" data-g="0">${["2", "3", "4", "5", "×"].map(o => `<button class="opt" data-v="${o}">${o}</button>`).join("")}</div>`;
+      if (E.type === "choice") body = `<div class="ej">${E.qs.length > 1 ? i + 1 + "）" : ""}${fmt(q.jp)}</div><div class="v">${fmt(q.vi)}</div>` + q.groups.map((g, gi) => `${q.groups.length > 1 ? `<b class="jp">${"アイウ"[gi]}</b>` : ""}<div class="col" data-g="${gi}">${g.map((o, k) => `<button class="opt" data-v="${k}">${C[k]} ${fmt(o[0])} <small>${fmt(o[1])}</small></button>`).join("")}</div>`).join("");
+      return `<div class="eq" data-q="${id}">${body}<div class="why" hidden></div></div>`;
+    }).join("");
+  }).join("");
+  drawScore();
+}
+$("#quiz").onclick = e => {
+  const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+  const box = b.closest("[data-q]"), [ei, i] = box.dataset.q.split("-").map(Number), q = D.ex[ei].qs[i], g = b.closest("[data-g]");
+  const ans = Array.isArray(q.a) ? String(q.a[+g.dataset.g]) : q.a;
+  g.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.dataset.v === ans) x.classList.add("ok"); });
+  if (b.dataset.v !== ans) { b.classList.add("bad"); box.dataset.wrong = "1"; }
+  if (box.querySelector(".opt:not(:disabled)")) return;
+  const ok = !box.dataset.wrong, w = box.querySelector(".why");
+  answered++; if (ok) right++;
+  w.hidden = false; w.innerHTML = `<b class="${ok ? "ok" : "bad"}">${ok ? "Đúng rồi!" : "Chưa đúng."}</b>${D.ex[ei].type === "choice" ? "" : ` Đáp án: <b>${esc(q.a)}</b>`}${evHtml(q)}`;
+  drawScore();
+};
+drawQuiz();
+if (D.talk) $("#talk").innerHTML = `<h2 class="part"><span class="jp">Ⅱ　${fmt("{話|はな}しましょう")}</span><span class="vi">Trao đổi</span></h2>` + D.talk.map((q, i) => sent(i + 1, q)).join("");
+// Tuỳ chọn
+$$(".furi").forEach(c => c.onchange = e => { document.body.classList.toggle("nofuri", !e.target.checked); $$(".furi").forEach(x => x.checked = e.target.checked); });
+$("#vn").onchange = e => document.body.classList.toggle("hidevn", !e.target.checked);
+</script>
+</body>
+</html>

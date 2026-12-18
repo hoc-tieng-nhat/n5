@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc hiểu – 雨降って、地固まる</title>
+<meta name="description" content="雨降って、地固まる · từ vựng · bài đọc có dịch · bài tập">
+<style>
+  :root {
+    --ink: #1F2430; --red: #B23A2E; --pine: #2E5E4E; --slate: #5B6475;
+    --tint: #F5EEEE; --tint2: #E3ECE8; --line: #E6E1E1; --gold: #C99A3B;
+    --jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Arial, var(--jp); color: var(--ink); background: #fff; line-height: 1.6; }
+  .jp { font-family: var(--jp); }
+  header { padding: 18px 24px 0; max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+  .sun { width: 56px; height: 56px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 26px; flex: none; }
+  h1 { font-size: 26px; margin: 0; }
+  header p { margin: 0; color: var(--slate); font-size: 14px; }
+  nav { max-width: 960px; margin: 20px auto 0; padding: 0 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button { border: 0; background: var(--tint); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-size: 15px; cursor: pointer; font-weight: 600; }
+  nav button.on { background: var(--ink); color: #fff; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 24px 60px; }
+  section[hidden] { display: none; }
+  .toolbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 4px 0 16px; color: var(--slate); font-size: 14px; }
+  .toolbar label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  ruby rt { font-size: 0.5em; color: var(--slate); }
+  body.nofuri ruby rt { visibility: hidden; }
+
+  /* Lý thuyết */
+  .point { border-radius: 14px; background: var(--tint); padding: 20px 22px; margin-bottom: 18px; }
+  .point h2 { margin: 0 0 10px; font-size: 21px; display: flex; gap: 12px; align-items: center; }
+  .num { width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; display: inline-grid; place-items: center; font-size: 16px; flex: none; }
+  .point h3 { font-size: 16px; color: var(--red); margin: 16px 0 4px; }
+  .point p { margin: 4px 0 8px; }
+  .ex { background: #fff; border-radius: 10px; padding: 10px 14px; margin: 8px 0; display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 10px; align-items: start; }
+  .ex .n { color: var(--pine); font-weight: 700; font-size: 18px; }
+  .ex .lines div.j { font-family: var(--jp); font-size: 19px; }
+  .ex .lines div.v { color: var(--slate); font-size: 15px; font-style: italic; margin-bottom: 4px; }
+  body.hidevn .ex .lines div.v { filter: blur(5px); cursor: pointer; }
+  body.hidevn .ex .lines div.v.peek { filter: none; }
+  .note { border-left: 0; background: #fff; border-radius: 10px; padding: 8px 14px; margin-top: 8px; }
+  .note b { color: var(--red); }
+  .speak { border: 0; background: var(--tint2); color: var(--pine); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font-size: 15px; }
+  .patterns .ex { background: var(--tint); }
+
+  /* Thẻ */
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .card { width: 100%; max-width: 680px; min-height: 260px; border-radius: 18px; background: var(--tint); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 28px; cursor: pointer; user-select: none; position: relative; }
+  .card.back { background: var(--tint2); }
+  .card .tag { position: absolute; top: 14px; left: 18px; font-size: 13px; color: var(--slate); }
+  .card .face { font-size: 24px; }
+  .card .face .j { font-family: var(--jp); font-size: 26px; }
+  .card .hint { position: absolute; bottom: 12px; font-size: 13px; color: var(--slate); }
+  .ctrl { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .btn { border: 0; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 15px; cursor: pointer; }
+  .btn.alt { background: var(--tint); color: var(--ink); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .count { color: var(--slate); font-size: 14px; }
+
+  /* Trắc nghiệm */
+  .q { border-radius: 14px; background: var(--tint); padding: 22px; }
+  .q .meta { color: var(--slate); font-size: 14px; display: flex; justify-content: space-between; }
+  .bar { height: 6px; background: #fff; border-radius: 9px; margin: 8px 0 16px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--pine); width: 0; transition: width .3s; }
+  .q .stem { font-size: 18px; margin-bottom: 14px; }
+  .q .stem .j { font-family: var(--jp); font-size: 22px; display: block; margin-top: 6px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { text-align: left; border: 2px solid transparent; background: #fff; border-radius: 10px; padding: 12px 16px; font-size: 17px; cursor: pointer; font-family: inherit; color: inherit; }
+  .opt:hover:not(:disabled) { border-color: var(--line); }
+  .opt.ok { border-color: var(--pine); background: var(--tint2); }
+  .opt.bad { border-color: var(--red); background: #F6DEDB; }
+  .opt:disabled { cursor: default; }
+  .explain { margin-top: 14px; background: #fff; border-radius: 10px; padding: 12px 16px; font-size: 15px; }
+  .explain b.ok { color: var(--pine); } .explain b.bad { color: var(--red); }
+  .result { text-align: center; padding: 30px 20px; border-radius: 14px; background: var(--tint); }
+  .result .big { font-size: 56px; font-weight: 700; color: var(--red); }
+  .review { text-align: left; margin-top: 18px; }
+  .review div { background: #fff; border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 15px; }
+  .small { font-size: 13px; color: var(--slate); }
+  @media (max-width: 600px) { .card .face .j { font-size: 21px; } h1 { font-size: 21px; } }
+
+  /* Từ vựng */
+  .grp { margin-bottom: 26px; }
+  .grp h2 { font-size: 20px; margin: 0 0 10px; display: flex; gap: 12px; align-items: center; }
+  table.voc { width: 100%; table-layout: fixed; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+  table.voc th { background: var(--ink); color: #fff; text-align: left; padding: 9px 12px; font-size: 14px; }
+  table.voc td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.voc tr:nth-child(even) td { background: var(--tint); }
+  td.k { font-family: var(--jp); font-size: 19px; }
+  td.h { font-family: var(--jp); font-size: 19px; color: var(--red); white-space: nowrap; }
+  td.m { font-size: 15px; }
+  table.voc th:nth-child(1) { width: 27%; } table.voc th:nth-child(2) { width: 21%; } table.voc th:nth-child(4) { width: 56px; }
+  td.s { text-align: center; }
+  body.hidekana td.k span, body.hidevn td.m span, body.hidekanji td.h span { filter: blur(6px); cursor: pointer; }
+  td.peek span { filter: none !important; }
+  .card .face .big { font-family: var(--jp); font-size: 34px; }
+  .card .face .sub { font-family: var(--jp); font-size: 20px; color: var(--slate); margin-top: 6px; }
+  .card .face .vn { font-size: 22px; }
+  .pick { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pick select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); }
+  @media (max-width: 600px) { table.voc th:nth-child(1) { width: 30%; } table.voc th:nth-child(2) { width: 22%; } table.voc th:nth-child(4) { width: 44px; } table.voc td { padding: 8px 6px; overflow-wrap: anywhere; } td.h { white-space: normal; } td.m { font-size: 14px; } td.k, td.h { font-size: 17px; } .card .face .big { font-size: 27px; } }
+
+  /* Hội thoại Bài 1 */
+  .part { font-size: 22px; margin: 34px 0 12px; display: flex; gap: 12px; align-items: center; scroll-margin-top: 70px; }
+  .part:first-of-type { margin-top: 8px; }
+  .part .tag { background: var(--ink); color: #fff; border-radius: 8px; padding: 2px 12px; font-size: 18px; font-family: var(--jp); }
+  .part .vi { font-size: 16px; color: var(--slate); font-weight: 500; }
+  .jumps { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; }
+  .jumps a { text-decoration: none; background: var(--tint); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: var(--jp); font-size: 15px; }
+  .sent { background: var(--tint); border-radius: 12px; padding: 10px 14px; margin: 8px 0; display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 10px; align-items: start; }
+  .sent .n { color: var(--red); font-weight: 700; font-size: 18px; }
+  .sent .j { font-family: var(--jp); font-size: 20px; line-height: 2.1; }
+  .sent .j .alt { color: var(--slate); font-size: 16px; margin-left: 10px; }
+  .v { color: var(--slate); font-style: italic; font-size: 15px; margin-bottom: 4px; }
+  body.hidevn .v { filter: blur(5px); cursor: pointer; }
+  body.hidevn .v.peek { filter: none; }
+  .kaiwa { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+  .kaiwa img { width: 100%; height: auto; border-radius: 12px; }
+  .ktitle { font-family: var(--jp); font-size: 24px; color: var(--red); font-weight: 700; margin: 4px 0 2px; }
+  .ktitle small { font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: 15px; color: var(--slate); font-weight: 400; font-style: italic; margin-left: 8px; }
+  .kl { display: grid; grid-template-columns: 92px 1fr auto; gap: 0 10px; padding: 6px 10px; border-radius: 10px; align-items: start; }
+  .kl:nth-child(odd) { background: var(--tint); }
+  .kl .sp { font-family: var(--jp); font-weight: 700; color: var(--pine); line-height: 2.1; }
+  .kl .j { font-family: var(--jp); font-size: 19px; line-height: 2.1; }
+  .kl.cover .j { filter: blur(7px); cursor: pointer; }
+  .kl.cover.peek .j { filter: none; }
+  .kl.playing { outline: 2px solid var(--gold); }
+  .role { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; font-size: 14px; color: var(--slate); }
+  .role select { font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); }
+  .box { background: var(--tint); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+  .box.alt { background: var(--tint2); }
+  .box h4 { margin: 0 0 8px; display: flex; gap: 10px; align-items: center; font-size: 16px; }
+  .sub { overflow-x: auto; }
+  .sub table { border-collapse: collapse; font-family: var(--jp); font-size: 19px; }
+  .sub td { padding: 4px 14px 4px 0; white-space: nowrap; line-height: 2; }
+  .sub tr + tr td { color: var(--red); font-weight: 600; }
+  .sub td.q { outline: 2px solid var(--red); outline-offset: -2px; padding: 2px 10px; color: var(--ink); }
+  .imgw { text-align: center; margin: 6px 0 10px; }
+  .imgw img { max-width: 100%; height: auto; border-radius: 8px; }
+  .ex { background: #fff; }
+  .lines { font-family: var(--jp); font-size: 18px; line-height: 2.1; }
+  .cues { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 20px; font-family: var(--jp); font-size: 18px; line-height: 2.1; color: var(--red); margin-top: 4px; }
+  .cues.short { grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 36px; }
+  .reveal { border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px; margin-top: 8px; }
+  .answers { margin-top: 8px; background: #fff; border-radius: 10px; padding: 8px 12px; }
+  .answers[hidden] { display: none; }
+  .answers div { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; font-family: var(--jp); font-size: 17px; line-height: 2.1; color: var(--pine); align-items: start; }
+  .answers b { color: var(--red); }
+  .cdlg { display: grid; grid-template-columns: 1fr 260px; gap: 16px; align-items: center; }
+  .cdlg img { width: 100%; height: auto; }
+  .cl { display: grid; grid-template-columns: 40px 1fr; font-family: var(--jp); font-size: 19px; line-height: 2.1; }
+  .cl b { color: var(--pine); }
+  .cl u, .lines u { color: var(--red); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .vars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .vars img { width: 100%; height: auto; background: #fff; border-radius: 8px; }
+  .playall { border: 0; background: var(--pine); color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  @media (max-width: 700px) {
+    .kaiwa, .cdlg { grid-template-columns: 1fr; }
+    .kaiwa img { max-width: 360px; margin: 0 auto; display: block; }
+    .cdlg img { max-width: 260px; margin: 0 auto; display: block; }
+    .kl { grid-template-columns: 70px 1fr auto; }
+    .vars { grid-template-columns: 1fr; }
+    .cues { grid-template-columns: 1fr; }
+    .cues.short { grid-template-columns: repeat(2, auto); }
+    .sent .j, .kl .j { font-size: 17px; }
+  }
+  /* --- Xuống dòng cho chữ dài: không để chữ tràn/chồng lên cột bên cạnh --- */
+  td.h, .sub td { white-space: normal; }
+  td { overflow-wrap: anywhere; }
+  .card .face { max-width: 100%; overflow-wrap: anywhere; }
+  p, li, .note, .opt, .explain, .q .stem, .lines, .review div { min-width: 0; overflow-wrap: anywhere; }
+  table { max-width: 100%; }
+
+  /* Đọc hiểu */
+  .cover-img { display: block; width: 100%; max-width: 420px; max-height: 340px; object-fit: contain; margin: 4px auto 14px; }
+  .para { background: var(--tint); border-radius: 14px; padding: 12px 16px; margin: 12px 0; display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; }
+  .para h3 { margin: 4px 0; font-size: 17px; color: var(--pine); }
+  .para h3 small { color: var(--slate); font-weight: 400; margin-left: 8px; }
+  .ln { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: start; padding: 2px 6px; border-radius: 8px; }
+  .ln .j, .ej { font-family: var(--jp); font-size: 20px; line-height: 2.1; overflow-wrap: anywhere; }
+  .ln.playing { outline: 2px solid var(--gold); }
+  .gram { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .gram .box { margin: 0; min-width: 0; }
+  .gram table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; font-family: var(--jp); font-size: 17px; margin: 8px 0; }
+  .gram td { padding: 4px 10px; border-bottom: 1px solid var(--line); line-height: 2; }
+  .gram td.ar { width: 26px; padding: 0; text-align: center; color: var(--slate); }
+  .gram tr.exc td { color: var(--red); font-weight: 700; }
+  .pat { display: grid; grid-template-columns: 250px 1fr auto; gap: 4px 14px; background: var(--tint); border-radius: 12px; padding: 10px 14px; margin: 8px 0; align-items: center; }
+  .pat b { color: var(--red); font-family: var(--jp); font-size: 17px; line-height: 2; display: block; }
+  .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .vgrid div.w { background: var(--tint); border-radius: 10px; padding: 6px 10px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; min-width: 0; }
+  .vgrid .j { font-family: var(--jp); font-size: 18px; font-weight: 700; line-height: 1.9; overflow-wrap: anywhere; }
+  .vgrid .m { color: var(--slate); font-size: 14px; }
+  .card .face .big { line-height: 2; }
+  .eq { background: var(--tint); border-radius: 14px; padding: 12px 16px; margin: 12px 0; }
+  .eq .pic { display: block; max-width: 100%; width: 320px; height: 220px; object-fit: contain; background: #fff; border-radius: 10px; margin: 6px 0; }
+  .eq .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+  .eq .col { display: grid; gap: 8px; margin: 8px 0; }
+  .eq .row .opt { min-width: 58px; text-align: center; font-size: 20px; padding: 6px 14px; }
+  .eq .col .opt { font-family: var(--jp); line-height: 2; }
+  .eq .opt small { color: var(--slate); font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: 14px; }
+  .eq .why { background: #fff; border-radius: 10px; padding: 8px 14px; margin-top: 8px; }
+  .eq .why .ej { font-size: 18px; color: var(--pine); }
+  .eq .why b.ok { color: var(--pine); } .eq .why b.bad { color: var(--red); }
+  .sample { display: flex; gap: 10px; align-items: baseline; padding: 0 6px; }
+  .sample b { color: var(--red); font-size: 20px; }
+  table.fill { width: 100%; border-collapse: collapse; font-family: var(--jp); font-size: 18px; }
+  table.fill td { border: 1px solid var(--line); padding: 6px 12px; line-height: 2.1; }
+  table.fill td:first-child { background: var(--tint); font-weight: 700; width: 30%; }
+  .note2 { color: var(--slate); font-size: 14px; white-space: pre-line; }
+  [hidden] { display: none !important; }
+  @media (max-width: 700px) {
+    .gram { grid-template-columns: 1fr; } .vgrid { grid-template-columns: 1fr 1fr; } .pat { grid-template-columns: 1fr auto; } .pat > div:first-child { grid-column: 1 / -1; }
+    .ln .j, .ej { font-size: 17px; } .para { grid-template-columns: 1fr; padding: 10px 12px; }
+  }
+  @media (max-width: 430px) { .vgrid { grid-template-columns: 1fr; } }
+  .part .tag ruby rt { color: #EFD9D6; }
+</style>
+</head>
+<body>
+<div id="lessonNav"></div>
+<script src="lessons.js"></script>
+<header>
+  <div class="sun">読</div>
+  <div>
+    <h1>Đọc hiểu · Sau cơn mưa, đất cứng lại</h1>
+    <p class="jp"><ruby>雨<rt>あめ</rt></ruby>　<ruby>降<rt>ふ</rt></ruby>って、<ruby>地<rt>じ</rt></ruby>　<ruby>固<rt>かた</rt></ruby>まる</p>
+  </div>
+</header>
+<nav>
+  <button data-tab="bd" class="on">📖 Bài đọc</button>
+  <button data-tab="tv">🃏 Từ vựng</button>
+  <button data-tab="bt">✏️ Bài tập</button>
+</nav>
+<main>
+  <section id="bd">
+    <div class="toolbar">
+      <label><input type="checkbox" class="furi" checked> Hiện furigana</label>
+      <label><input type="checkbox" id="vn" checked> Hiện câu dịch</label>
+      <button class="playall" id="playAll">▶ Nghe cả bài</button>
+    </div>
+    <div id="coverBox"></div>
+    <h2 class="part"><span class="tag">はじめに</span><span class="vi">Trước khi đọc</span></h2>
+    <div id="warm"></div>
+    <h2 class="part"><span class="tag"><ruby>読<rt>よ</rt></ruby>み<ruby>物<rt>もの</rt></ruby></span><span class="vi">Bài đọc</span></h2>
+    <div id="read"></div>
+    <h2 class="part"><span class="tag"><ruby>文法<rt>ぶんぽう</rt></ruby></span><span class="vi" id="gt"></span></h2>
+    <div class="gram" id="gram"></div>
+    <h2 class="part"><span class="tag"><ruby>文型<rt>ぶんけい</rt></ruby></span><span class="vi">Mẫu câu cần chú ý</span></h2>
+    <div id="pats"></div>
+  </section>
+  <section id="tv" hidden>
+    <div class="toolbar">
+      <label><input type="checkbox" class="furi" checked> Hiện furigana</label>
+      <span class="pick"><select id="dir" aria-label="Chiều thẻ"><option value="jv">Nhật → Việt</option><option value="vj">Việt → Nhật</option></select></span>
+    </div>
+    <div class="deck">
+      <div class="card" id="card"></div>
+      <div class="ctrl"><button class="btn alt" id="prev">← Trước</button><button class="btn" id="flip">Lật thẻ</button><button class="btn alt" id="next">Sau →</button><button class="btn alt" id="shuf">🔀 Trộn</button></div>
+      <div class="count" id="cnt"></div>
+    </div>
+    <h2 class="part"><span class="tag">ことば</span><span class="vi">Danh sách từ</span></h2>
+    <div class="vgrid" id="vlist"></div>
+  </section>
+  <section id="bt" hidden>
+    <div class="toolbar"><label><input type="checkbox" class="furi" checked> Hiện furigana</label></div>
+    <div id="quiz"></div>
+    <div class="result" id="score"></div>
+    <div id="talk"></div>
+  </section>
+</main>
+<script>
+const D = {"n":21,"title":"{雨|あめ}　{降|ふ}って、{地|じ}　{固|かた}まる","yomi":"あめ　ふって、じ　かたまる","vi":"Sau cơn mưa, đất cứng lại","cover":["21_vochong","Người chồng lo lắng toát mồ hôi bên người vợ đang giận (tranh từ sách)"],"warmImg":["21_vochong","Người chồng lo lắng toát mồ hôi bên người vợ đang giận (tranh từ sách)"],"warm":[["この　{二人|ふたり}は　どう　しましたか。","Hai người này bị làm sao vậy?"],["{家族|かぞく}や　{友達|ともだち}と　けんかを　した　ことが　ありますか。","Bạn đã từng cãi nhau với gia đình, bạn bè chưa?"],["けんかを　してから、どう　しますか。","Sau khi cãi nhau, bạn làm gì?"]],"vocab":[["{相談|そうだん}","xin tư vấn, hỏi ý kiến"],["{去年|きょねん}","năm ngoái"],["{結婚|けっこん}します","kết hôn"],["{妻|つま}","vợ (của mình)"],["{働|はたら}きます","làm việc"],["{料理|りょうり}","nấu ăn, món ăn"],["{掃除|そうじ}","dọn dẹp"],["{月曜日|げつようび}","thứ Hai"],["{木曜日|もくようび}","thứ Năm"],["ごみの　{日|ひ}","ngày đổ rác"],["{捨|す}てます","vứt, đổ bỏ"],["{先週|せんしゅう}","tuần trước"],["{晩|ばん}","buổi tối"],["～けど","nhưng, … mà (thân mật)"],["{僕|ぼく}","tôi, anh (nam dùng)"],["{急|いそ}ぎます","vội, gấp"],["{君|きみ}","em, cậu (thân mật)"],["どちらも","cả hai"],["{自分|じぶん}","bản thân, mình"],["{正|ただ}しい","đúng"],["{顔|かお}","khuôn mặt"],["{仲直|なかなお}りします","làm lành"],["アドバイス","lời khuyên"],["{会社員|かいしゃいん}","nhân viên công ty"],["～{歳|さい}","～ tuổi"],["{回答|かいとう}","câu trả lời"],["まず","trước hết"],["ごめんね","anh (em) xin lỗi nhé"],["{奥|おく}さん","vợ (của người khác)"],["きっと","chắc chắn"],["{結婚生活|けっこんせいかつ}","cuộc sống hôn nhân"],["{楽|たの}しい","vui"],["～だけ","chỉ ～"],["けんか","cãi nhau"],["いっしょに","cùng nhau"],["{同|おな}じ","giống, như nhau"],["{夫婦|ふうふ}","vợ chồng"],["だんだん","dần dần"],["{雨|あめ}が　{降|ふ}ります","trời mưa"],["{地|じ}","đất, mặt đất"],["{固|かた}まります","cứng lại"],["{夫|おっと}","chồng"],["{意味|いみ}","ý nghĩa"],["{愛|あい}","tình yêu"],["{仕事|しごと}","công việc"]],"paras":[{"label":"{相談|そうだん}","labelVi":"Xin tư vấn","s":[["{去年|きょねん}　{結婚|けっこん}しました。","Năm ngoái tôi đã kết hôn."],["{妻|つま}は　{働|はたら}いて　いますから、わたしも　{料理|りょうり}や　{掃除|そうじ}を　して　います。","Vì vợ tôi đi làm nên tôi cũng nấu ăn, dọn dẹp."],["{月曜日|げつようび}と　{木曜日|もくようび}は　ごみの　{日|ひ}です。","Thứ Hai và thứ Năm là ngày đổ rác."],["ごみは　いつも　わたしが　{捨|す}てます。","Lúc nào tôi cũng là người đổ rác."],["{先週|せんしゅう}の　{月曜日|げつようび}の　{晩|ばん}　{妻|つま}は　ごみを　{見|み}て、「きょうは　ごみの　{日|ひ}だったけど。」と　{言|い}いました。","Tối thứ Hai tuần trước, vợ tôi nhìn rác rồi nói: “Hôm nay là ngày đổ rác mà.”"],["「{僕|ぼく}は　『きょうは　{急|いそ}ぐから、{君|きみ}、{捨|す}てて。』と　{言|い}ったよ。」","“Anh đã bảo là ‘Hôm nay anh vội, em đổ nhé’ rồi đấy.”"],["「いいえ、{言|い}わなかった。わたしは　{聞|き}かなかった。」","“Không, anh không nói. Em không nghe thấy.”"],["「{言|い}った。」「{言|い}わなかった。」","“Có nói.” “Không nói.”"],["どちらも　{自分|じぶん}が　{正|ただ}しいと　{思|おも}いました。","Cả hai đều nghĩ rằng mình đúng."],["{妻|つま}は　それから　わたしと　{話|はな}しません。","Từ đó vợ tôi không nói chuyện với tôi."],["わたしの　{顔|かお}も　{見|み}ません。","Cũng không nhìn mặt tôi."],["わたしは　{妻|つま}と　{仲直|なかなお}りしたいです。","Tôi muốn làm lành với vợ."],["{中川先生|なかがわせんせい}、アドバイスを　お{願|ねが}いします。","Cô Nakagawa, xin cô cho tôi lời khuyên."],["（{会社員|かいしゃいん}　28{歳|さい}）","(Nhân viên công ty, 28 tuổi)"]]},{"label":"{回答|かいとう}","labelVi":"Trả lời","s":[["まず　{花|はな}を　{買|か}って、{帰|かえ}って　ください。","Trước hết, bạn hãy mua hoa rồi về nhà."],["そして、あなたから　「ごめんね。」と　{言|い}って　ください。","Rồi bạn hãy chủ động nói “Anh xin lỗi nhé”."],["{奥|おく}さんも　きっと　あなたと　{仲直|なかなお}りしたいと　{思|おも}って　いますよ。","Chắc chắn vợ bạn cũng đang muốn làm lành với bạn đấy."],["{結婚生活|けっこんせいかつ}は　{楽|たの}しい　ことだけでは　ありません。","Cuộc sống hôn nhân không phải chỉ toàn chuyện vui."],["{時々|ときどき}　けんかに　なります。","Thỉnh thoảng sẽ cãi nhau."],["{顔|かお}を　{見|み}たくないと　{思|おも}ったり、{話|はな}したくないと　{思|おも}ったり　します。","Có lúc không muốn nhìn mặt, có lúc không muốn nói chuyện."],["でも、あなたは　{奥|おく}さんと　いっしょに　いたいでしょう？","Nhưng bạn vẫn muốn ở bên vợ, đúng không?"],["{奥|おく}さんも　{同|おな}じだと　{思|おも}いますよ。","Tôi nghĩ vợ bạn cũng vậy."],["{夫婦|ふうふ}は　けんかして、{仲直|なかなお}りして、また　けんかして、{仲直|なかなお}りして、だんだん　いい　{夫婦|ふうふ}に　なります。","Vợ chồng cãi nhau rồi làm lành, lại cãi nhau rồi lại làm lành, dần dần trở thành một cặp vợ chồng tốt."],["「{雨|あめ}　{降|ふ}って、{地|じ}　{固|かた}まる」と　{言|い}いますね。","Người ta vẫn nói “Sau cơn mưa, đất cứng lại” mà."],["（{中川|なかがわ}　{花子|はなこ}）","(Nakagawa Hanako)"]]}],"lastImg":null,"grammar":{"title":"Thể thông thường trong bài","cards":[{"h":"Lời nói trong gia đình：lịch sự → thông thường","rows":[["{言|い}いました","{言|い}った"],["{言|い}いませんでした","{言|い}わなかった"],["{聞|き}きませんでした","{聞|き}かなかった"],["{急|いそ}ぎます","{急|いそ}ぐ"]],"exc":[["ごみの　{日|ひ}でした","ごみの　{日|ひ}だった"]],"excNote":"Danh từ và tính từ đuôi な: です → だ, でした → だった.","ex":["わたしは　{聞|き}かなかった。","Em không nghe thấy."]},{"h":"Thể thông thường ＋ と　{思|おも}います","rows":[["{正|ただ}しいです","{正|ただ}しいと　{思|おも}いました"],["{仲直|なかなお}りしたいです","{仲直|なかなお}りしたいと　{思|おも}って　います"],["{見|み}たくないです","{見|み}たくないと　{思|おも}ったり…"]],"exc":[["{同|おな}じです","{同|おな}じだと　{思|おも}います"]],"excNote":"{同|おな}じ, danh từ và tính từ đuôi な: giữ だ trước と.","ex":["{奥|おく}さんも　{同|おな}じだと　{思|おも}いますよ。","Tôi nghĩ vợ bạn cũng vậy."]}]},"patterns":[["「～」と　{言|い}いました","đã nói “～”","「きょうは　ごみの　{日|ひ}だったけど。」と　{言|い}いました。"],["～と　{思|おも}います","nghĩ rằng ～","どちらも　{自分|じぶん}が　{正|ただ}しいと　{思|おも}いました。"],["V たいです","muốn V","わたしは　{妻|つま}と　{仲直|なかなお}りしたいです。"],["～だけでは　ありません","không phải chỉ ～","{結婚生活|けっこんせいかつ}は　{楽|たの}しい　ことだけでは　ありません。"],["～でしょう？","～ đúng không? (xác nhận)","でも、あなたは　{奥|おく}さんと　いっしょに　いたいでしょう？"],["N に　なります","trở thành N","だんだん　いい　{夫婦|ふうふ}に　なります。"]],"ex":[{"type":"choice","title":"Ⅰ　①～③から　{選|えら}びましょう","titleVi":"Chọn đáp án đúng","qs":[{"jp":"だれが　ごみを　{捨|す}てましたか。","vi":"Ai đã đổ rác?","groups":[[["{妻|つま}が　{捨|す}てました。","Người vợ đã đổ."],["{夫|おっと}が　{捨|す}てました。","Người chồng đã đổ."],["どちらも　{捨|す}てませんでした。","Không ai đổ cả."]]],"a":[2],"ev":["きょうは　{急|いそ}ぐから、{君|きみ}、{捨|す}てて。","わたしは　{聞|き}かなかった。"],"evVi":"Chồng nhờ vợ đổ, còn vợ nói không nghe thấy (suy ra: không ai đổ rác)."},{"jp":"{中川先生|なかがわせんせい}は　{何|なん}と　{言|い}いましたか。","vi":"Cô Nakagawa đã nói gì?","groups":[[["{夫|おっと}は　いつも　{花|はな}を　{買|か}わなければ　ならない。","Người chồng lúc nào cũng phải mua hoa."],["{夫婦|ふうふ}は　けんかを　しては　いけない。","Vợ chồng không được cãi nhau."],["{夫婦|ふうふ}は　けんかを　しても　いいから、すぐ　{仲直|なかなお}りしなければ　ならない。","Vợ chồng có thể cãi nhau, nhưng phải làm lành ngay."]]],"a":[2],"ev":["まず　{花|はな}を　{買|か}って、{帰|かえ}って　ください。","だんだん　いい　{夫婦|ふうふ}に　なります。"],"evVi":"Hãy mua hoa về xin lỗi ngay; cãi nhau rồi làm lành thì dần thành vợ chồng tốt (suy ra)."},{"jp":"「{雨|あめ}　{降|ふ}って、{地|じ}　{固|かた}まる」の　{意味|いみ}は　どれだと　{思|おも}いますか。","vi":"Theo bạn, câu “Sau cơn mưa, đất cứng lại” nghĩa là gì?","groups":[[["けんかして、{仲直|なかなお}りして、また　けんかして、{仲直|なかなお}りする。","Cãi nhau, làm lành, lại cãi nhau, lại làm lành."],["けんかして、{仲直|なかなお}りして、{夫婦|ふうふ}の　{愛|あい}は　{強|つよ}く　なる。","Cãi nhau rồi làm lành, tình yêu vợ chồng bền chặt hơn."],["けんかして、{仲直|なかなお}りして、{夫婦|ふうふ}は　うちの　{仕事|しごと}を　いっしょに　する。","Cãi nhau rồi làm lành, vợ chồng cùng làm việc nhà."]]],"a":[1],"ev":["{仲直|なかなお}りして、だんだん　いい　{夫婦|ふうふ}に　なります。"],"evVi":"Làm lành rồi dần dần thành một cặp vợ chồng tốt (như đất cứng hơn sau mưa)."}]}],"talk":[["あなたは　どんな　アドバイスを　しますか。","Nếu là bạn, bạn sẽ khuyên thế nào?"]]};
+const IMG = {"21_vochong":"data:image/png;base64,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"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// {漢字|かな} → ruby ; «…» → gạch chân
+const fmt = s => esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>").replace(/«([^»]+)»/g, "<u>$1</u>");
+const plain = s => s.replace(/\{([^|}]+)\|[^}]+\}/g, "$1").replace(/[«»]/g, "");
+const say = s => plain(s).replace(/［[^］]*］/g, m => m.slice(1, -1)).replace(/[→…]/g, "").replace(/^例：/, "");
+let voice = null;
+function pickVoice() { voice = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("ja")) || null; }
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(t, onend) {
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = "ja-JP"; u.rate = 0.85; if (voice) u.voice = voice;
+  if (onend) u.onend = onend;
+  speechSynthesis.speak(u);
+}
+const sbtn = t => `<button class="speak" data-say="${esc(say(t))}" aria-label="Nghe">🔊</button>`;
+const $$ = s => [...document.querySelectorAll(s)];
+const C = "①②③④⑤";
+const strip = s => s.replace(/[～［］｛｝]/g, "").replace("な］", "");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]");
+  if (b) { speechSynthesis.cancel(); speak(b.dataset.say); }
+  const v = e.target.closest(".v");
+  if (v && document.body.classList.contains("hidevn")) v.classList.toggle("peek");
+  const r = e.target.closest(".reveal");
+  if (r) { const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? "Xem đáp án" : "Ẩn đáp án"; }
+});
+$$("nav button[data-tab]").forEach(b => b.onclick = () => {
+  $$("nav button[data-tab]").forEach(x => x.classList.toggle("on", x === b));
+  $$("main > section").forEach(s => s.hidden = s.id !== b.dataset.tab);
+});
+// Bài đọc
+if (D.cover) $("#coverBox").innerHTML = `<img class="cover-img" src="${IMG[D.cover[0]]}" alt="${esc(D.cover[1])}">`;
+const sent = (n, [jp, vi]) => `<div class="sent"><span class="n">${n}</span><div><div class="j">${fmt(jp)}</div><div class="v">${fmt(vi)}</div></div>${sbtn(jp)}</div>`;
+$("#warm").innerHTML = (D.warmImg && (!D.cover || D.warmImg[0] !== D.cover[0]) ? `<img class="cover-img" style="max-width:560px;max-height:420px" src="${IMG[D.warmImg[0]]}" alt="${esc(D.warmImg[1])}">` : "") + D.warm.map((q, i) => sent(i + 1, q)).join("");
+$("#read").innerHTML = D.paras.map((p, i) => { const no = p.no === undefined ? i + 1 : p.no;
+  return `<div class="para"><div>${no === "" ? "" : `<span class="num">${no}</span>`}</div><div>${p.label ? `<h3 class="jp">${fmt(p.label)}<small>${esc(p.labelVi)}</small></h3>` : ""}${p.s.map(([jp, vi]) => `<div class="ln" data-l="${esc(say(jp))}"><div><div class="j">${fmt(jp)}</div><div class="v">${fmt(vi)}</div></div>${sbtn(jp)}</div>`).join("")}</div></div>`; }).join("");
+let playing = false;
+$("#playAll").onclick = () => {
+  const ls = $$(".ln"), clr = () => ls.forEach(l => l.classList.remove("playing")), btn = $("#playAll");
+  speechSynthesis.cancel();
+  if (playing) { playing = false; clr(); btn.textContent = "▶ Nghe cả bài"; return; }
+  playing = true; btn.textContent = "■ Dừng"; let i = 0;
+  const next = () => { clr(); if (!playing) return; if (i >= ls.length) { playing = false; btn.textContent = "▶ Nghe cả bài"; return; }
+    ls[i].classList.add("playing"); speak(ls[i].dataset.l, () => { i++; setTimeout(next, 250); }); };
+  next();
+};
+// Ngữ pháp, mẫu câu
+const G = D.grammar; $("#gt").innerHTML = fmt(G.title);
+$("#gram").innerHTML = G.cards.map((c, i) => `<div class="box ${i ? "alt" : ""}"><h4 class="jp">${fmt(c.h)}</h4><table>${[...c.rows.map(r => [r, ""]), ...(c.exc || []).map(r => [r, "exc"])].map(([r, k]) => `<tr class="${k}"><td>${fmt(r[0])}</td><td class="ar">→</td><td>${fmt(r[1])}</td></tr>`).join("")}</table>
+  ${[c.excNote, c.note].filter(Boolean).map(t => `<div class="note2">${fmt(t)}</div>`).join("")}<div class="ej">${fmt(c.ex[0])} ${sbtn(c.ex[0])}</div><div class="v">${fmt(c.ex[1])}</div></div>`).join("");
+$("#pats").innerHTML = D.patterns.map(([p, m, q]) => `<div class="pat"><div><b>${fmt(p)}</b><span class="small">${fmt(m)}</span></div><div class="ej" style="font-size:18px">${fmt(q)}</div>${sbtn(q)}</div>`).join("");
+// Từ vựng
+$("#vlist").innerHTML = D.vocab.map(([j, v]) => `<div class="w"><div><div class="j">${fmt(j)}</div><div class="m">${fmt(v)}</div></div>${sbtn(strip(j))}</div>`).join("");
+let order = D.vocab.map((_, i) => i), at = 0, back = false;
+function drawCard() {
+  const [j, v] = D.vocab[order[at]], jp = ($("#dir").value === "jv") !== back;
+  $("#card").className = "card" + (back ? " back" : "");
+  $("#card").innerHTML = `<span class="tag">${back ? "Mặt sau" : "Mặt trước"}</span><div class="face">${jp ? `<div class="big">${fmt(j)}</div>${sbtn(strip(j))}` : `<div class="vn">${fmt(v)}</div>`}</div><span class="hint">Bấm để lật thẻ</span>`;
+  $("#cnt").textContent = `${at + 1} / ${order.length}`;
+}
+const go = k => { at = (at + k + order.length) % order.length; back = false; drawCard(); };
+const flip = () => { back = !back; drawCard(); };
+$("#card").onclick = e => { if (!e.target.closest(".speak")) flip(); };
+$("#flip").onclick = flip; $("#prev").onclick = () => go(-1); $("#next").onclick = () => go(1);
+$("#shuf").onclick = () => { for (let i = order.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; } at = 0; back = false; drawCard(); };
+$("#dir").onchange = () => { back = false; drawCard(); };
+drawCard();
+// Bài tập
+const evHtml = q => q.ev.map(e => `<div class="ej">→ ${fmt(e)} ${sbtn(e)}</div>`).join("") + `<div class="small">${fmt(q.evVi)}</div>`;
+let total = 0, right = 0, answered = 0;
+function drawScore() {
+  $("#score").hidden = !total;
+  $("#score").innerHTML = answered < total ? `Đã làm ${answered} / ${total} câu` : `<div class="big">${right} / ${total}</div><p>${right === total ? "Tuyệt vời! Bạn làm đúng hết." : "Xem lại câu trích trong bài ở các câu sai nhé."}</p><button class="btn" id="redo">Làm lại</button>`;
+  if ($("#redo")) $("#redo").onclick = () => { drawQuiz(); $("#quiz").scrollIntoView(); };
+}
+function drawQuiz() {
+  total = right = answered = 0;
+  $("#quiz").innerHTML = D.ex.map((E, ei) => {
+    let h = `<h2 class="part"><span class="jp">${fmt(E.title)}</span><span class="vi">${esc(E.titleVi || "")}</span></h2>`;
+    if (E.type === "ox") h += `<p class="small">Đọc bài rồi chọn ○ nếu câu đúng, × nếu câu sai.</p>` + E.samples.map(([a, jp], i) => `<div class="sample"><span class="jp">${fmt("{例|れい}")}${i + 1}</span><b>${a}</b><span class="ej" style="font-size:18px">${fmt(jp)}</span></div>`).join("");
+    if (E.type === "match") h += `<p class="small">${esc(E.note)}</p><div class="eq"><b class="jp">${fmt(E.sample.label)}（${E.sample.a}）</b><img class="pic" src="${IMG[E.sample.img]}" alt="${esc(E.sample.alt)}"></div>`;
+    if (E.type === "fill") h += `<table class="fill">${E.rows.map(([a, b]) => `<tr><td>${fmt(a)}</td><td>${b.map(fmt).join("<br>")}</td></tr>`).join("")}</table>`;
+    return h + E.qs.map((q, i) => {
+      const id = `${ei}-${i}`;
+      if (E.type === "open" || E.type === "fill") return `<div class="eq open"><div class="ej">${E.type === "fill" ? C[i] : i + 1 + "）"}${fmt(q.jp)}</div><div class="v">${fmt(q.vi)}</div><button class="reveal">Xem đáp án</button><div class="why" hidden><div class="ej" style="color:var(--red);font-weight:700">${fmt(q.a)} ${sbtn(q.a)}</div><div class="small">${fmt(q.aVi)}</div>${evHtml(q)}</div></div>`;
+      total++;
+      let body = "";
+      if (E.type === "ox") body = `<div class="ej">${i + 1}）${fmt(q.jp)}</div><div class="v">${fmt(q.vi)}</div><div class="row" data-g="0">${["○", "×"].map(o => `<button class="opt" data-v="${o}">${o}</button>`).join("")}</div>`;
+      if (E.type === "match") body = `<b class="jp">${q.label}（　）</b><img class="pic" src="${IMG[q.img]}" alt="${esc(q.alt)}"><div class="row" data-g="0">${["2", "3", "4", "5", "×"].map(o => `<button class="opt" data-v="${o}">${o}</button>`).join("")}</div>`;
+      if (E.type === "choice") body = `<div class="ej">${E.qs.length > 1 ? i + 1 + "）" : ""}${fmt(q.jp)}</div><div class="v">${fmt(q.vi)}</div>` + q.groups.map((g, gi) => `${q.groups.length > 1 ? `<b class="jp">${"アイウ"[gi]}</b>` : ""}<div class="col" data-g="${gi}">${g.map((o, k) => `<button class="opt" data-v="${k}">${C[k]} ${fmt(o[0])} <small>${fmt(o[1])}</small></button>`).join("")}</div>`).join("");
+      return `<div class="eq" data-q="${id}">${body}<div class="why" hidden></div></div>`;
+    }).join("");
+  }).join("");
+  drawScore();
+}
+$("#quiz").onclick = e => {
+  const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+  const box = b.closest("[data-q]"), [ei, i] = box.dataset.q.split("-").map(Number), q = D.ex[ei].qs[i], g = b.closest("[data-g]");
+  const ans = Array.isArray(q.a) ? String(q.a[+g.dataset.g]) : q.a;
+  g.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.dataset.v === ans) x.classList.add("ok"); });
+  if (b.dataset.v !== ans) { b.classList.add("bad"); box.dataset.wrong = "1"; }
+  if (box.querySelector(".opt:not(:disabled)")) return;
+  const ok = !box.dataset.wrong, w = box.querySelector(".why");
+  answered++; if (ok) right++;
+  w.hidden = false; w.innerHTML = `<b class="${ok ? "ok" : "bad"}">${ok ? "Đúng rồi!" : "Chưa đúng."}</b>${D.ex[ei].type === "choice" ? "" : ` Đáp án: <b>${esc(q.a)}</b>`}${evHtml(q)}`;
+  drawScore();
+};
+drawQuiz();
+if (D.talk) $("#talk").innerHTML = `<h2 class="part"><span class="jp">Ⅱ　${fmt("{話|はな}しましょう")}</span><span class="vi">Trao đổi</span></h2>` + D.talk.map((q, i) => sent(i + 1, q)).join("");
+// Tuỳ chọn
+$$(".furi").forEach(c => c.onchange = e => { document.body.classList.toggle("nofuri", !e.target.checked); $$(".furi").forEach(x => x.checked = e.target.checked); });
+$("#vn").onchange = e => document.body.classList.toggle("hidevn", !e.target.checked);
+</script>
+</body>
+</html>
