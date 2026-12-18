@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Bài 11 – Ngữ pháp Minna no Nihongo</title>
+<meta name="description" content="ひとつ～とお · Trợ số từ ―人／―台／―枚／―回 · Cách dùng số lượng từ · いくつ / なん＋trợ số từ / どのくらい · ～ぐらい · ～に ―回 · だけ">
+<meta name="claude:search" content="Trang ôn tập ngữ pháp tiếng Nhật Bài 11 sách Minna no Nihongo Sơ cấp I, giải thích bằng tiếng Việt. Gồm phần lý thuyết có furigana và nút nghe, thẻ ghi nhớ lật hai chiều Nhật–Việt, và bài trắc nghiệm tự chấm điểm có giải thích. Giống một bộ flashcard và quiz học tiếng Nhật sơ cấp.">
+<style>
+  :root {
+    --ink: #1F2430; --red: #B23A2E; --pine: #2E5E4E; --slate: #5B6475;
+    --tint: #F5EEEE; --tint2: #E3ECE8; --line: #E6E1E1; --gold: #C99A3B;
+    --jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Arial, var(--jp); color: var(--ink); background: #fff; line-height: 1.6; }
+  .jp { font-family: var(--jp); }
+  header { padding: 18px 24px 0; max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+  .sun { width: 56px; height: 56px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 26px; flex: none; }
+  h1 { font-size: 26px; margin: 0; }
+  header p { margin: 0; color: var(--slate); font-size: 14px; }
+  nav { max-width: 960px; margin: 20px auto 0; padding: 0 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button { border: 0; background: var(--tint); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-size: 15px; cursor: pointer; font-weight: 600; }
+  nav button.on { background: var(--ink); color: #fff; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 24px 60px; }
+  section[hidden] { display: none; }
+  .toolbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 4px 0 16px; color: var(--slate); font-size: 14px; }
+  .toolbar label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  ruby rt { font-size: 0.5em; color: var(--slate); }
+  body.nofuri ruby rt { visibility: hidden; }
+
+  /* Lý thuyết */
+  .point { border-radius: 14px; background: var(--tint); padding: 20px 22px; margin-bottom: 18px; }
+  .point h2 { margin: 0 0 10px; font-size: 21px; display: flex; gap: 12px; align-items: center; }
+  .num { width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; display: inline-grid; place-items: center; font-size: 16px; flex: none; }
+  .point h3 { font-size: 16px; color: var(--red); margin: 16px 0 4px; }
+  .point p { margin: 4px 0 8px; }
+  .ex { background: #fff; border-radius: 10px; padding: 10px 14px; margin: 8px 0; display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 10px; align-items: start; }
+  .ex .n { color: var(--pine); font-weight: 700; font-size: 18px; }
+  .ex .lines div.j { font-family: var(--jp); font-size: 19px; }
+  .ex .lines div.v { color: var(--slate); font-size: 15px; font-style: italic; margin-bottom: 4px; }
+  body.hidevn .ex .lines div.v { filter: blur(5px); cursor: pointer; }
+  body.hidevn .ex .lines div.v.peek { filter: none; }
+  .note { border-left: 0; background: #fff; border-radius: 10px; padding: 8px 14px; margin-top: 8px; }
+  .note b { color: var(--red); }
+  .speak { border: 0; background: var(--tint2); color: var(--pine); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font-size: 15px; }
+  .patterns .ex { background: var(--tint); }
+
+  /* Thẻ */
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .card { width: 100%; max-width: 680px; min-height: 260px; border-radius: 18px; background: var(--tint); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 28px; cursor: pointer; user-select: none; position: relative; }
+  .card.back { background: var(--tint2); }
+  .card .tag { position: absolute; top: 14px; left: 18px; font-size: 13px; color: var(--slate); }
+  .card .face { font-size: 24px; }
+  .card .face .j { font-family: var(--jp); font-size: 26px; }
+  .card .hint { position: absolute; bottom: 12px; font-size: 13px; color: var(--slate); }
+  .ctrl { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .btn { border: 0; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 15px; cursor: pointer; }
+  .btn.alt { background: var(--tint); color: var(--ink); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .count { color: var(--slate); font-size: 14px; }
+
+  /* Trắc nghiệm */
+  .q { border-radius: 14px; background: var(--tint); padding: 22px; }
+  .q .meta { color: var(--slate); font-size: 14px; display: flex; justify-content: space-between; }
+  .bar { height: 6px; background: #fff; border-radius: 9px; margin: 8px 0 16px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--pine); width: 0; transition: width .3s; }
+  .q .stem { font-size: 18px; margin-bottom: 14px; }
+  .q .stem .j { font-family: var(--jp); font-size: 22px; display: block; margin-top: 6px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { text-align: left; border: 2px solid transparent; background: #fff; border-radius: 10px; padding: 12px 16px; font-size: 17px; cursor: pointer; font-family: inherit; color: inherit; }
+  .opt:hover:not(:disabled) { border-color: var(--line); }
+  .opt.ok { border-color: var(--pine); background: var(--tint2); }
+  .opt.bad { border-color: var(--red); background: #F6DEDB; }
+  .opt:disabled { cursor: default; }
+  .explain { margin-top: 14px; background: #fff; border-radius: 10px; padding: 12px 16px; font-size: 15px; }
+  .explain b.ok { color: var(--pine); } .explain b.bad { color: var(--red); }
+  .result { text-align: center; padding: 30px 20px; border-radius: 14px; background: var(--tint); }
+  .result .big { font-size: 56px; font-weight: 700; color: var(--red); }
+  .review { text-align: left; margin-top: 18px; }
+  .review div { background: #fff; border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 15px; }
+  .small { font-size: 13px; color: var(--slate); }
+  @media (max-width: 600px) { .card .face .j { font-size: 21px; } h1 { font-size: 21px; } }
+  /* --- Xuống dòng cho chữ dài: không để chữ tràn đè lên cột/khối bên cạnh --- */
+  td.h { white-space: normal; }
+  table.voc td { overflow-wrap: anywhere; }
+  .card { padding: 48px 24px 44px; }
+  .card .face { max-width: 100%; overflow-wrap: anywhere; }
+  .card .tag { right: 18px; line-height: 1.3; }
+  .ex { grid-template-columns: 34px minmax(0, 1fr) auto; }
+  .ex .lines, .point p, .point h3, .note, .opt, .explain, .q .stem, .review div { min-width: 0; overflow-wrap: anywhere; }
+  .point h2 > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .point .tblwrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div id="lessonNav" data-current="11"></div>
+<script src="lessons.js"></script>
+<header>
+  <div class="sun">11</div>
+  <div>
+    <h1>Ôn tập Bài 11 · Ngữ pháp</h1>
+    <p>Minna no Nihongo Sơ cấp I</p>
+  </div>
+</header>
+<nav>
+  <button data-tab="ly" class="on">📖 Lý thuyết</button>
+  <button data-tab="the">🃏 Thẻ ghi nhớ</button>
+  <button data-tab="tn">✏️ Trắc nghiệm</button>
+</nav>
+<main>
+  <section id="ly">
+    <div class="toolbar">
+      <label><input type="checkbox" id="furi" checked> Hiện furigana</label>
+      <label><input type="checkbox" id="hidevn"> Che nghĩa tiếng Việt (bấm vào để xem)</label>
+    </div>
+    <div id="points"></div>
+  </section>
+
+  <section id="the" hidden>
+    <div class="toolbar">
+      <label><input type="radio" name="dir" value="jv" checked> Nhật → Việt</label>
+      <label><input type="radio" name="dir" value="vj"> Việt → Nhật</label>
+      <label><input type="checkbox" id="furi2" checked> Hiện furigana</label>
+    </div>
+    <div class="deck">
+      <div class="card" id="card" tabindex="0"></div>
+      <div class="count" id="cardCount"></div>
+      <div class="ctrl">
+        <button class="btn alt" id="prev">← Trước</button>
+        <button class="btn" id="flip">Lật thẻ</button>
+        <button class="btn alt" id="next">Sau →</button>
+        <button class="btn alt" id="say">🔊 Nghe</button>
+        <button class="btn alt" id="shuf">🔀 Trộn</button>
+      </div>
+      <div class="small">Phím tắt: ← → để chuyển thẻ, phím cách để lật.</div>
+    </div>
+  </section>
+
+  <section id="tn" hidden>
+    <div id="quiz"></div>
+  </section>
+</main>
+
+<script>
+// ---------- Dữ liệu (nguyên văn sách, tr. 74–75) ----------
+// {漢字|かな} = furigana
+const EX = {
+ "1": {
+  "lines": [
+   [
+    "りんごを　{4|よっ}つ　{買|か}いました。",
+    "Tôi đã mua 4 quả táo."
+   ]
+  ]
+ },
+ "2": {
+  "lines": [
+   [
+    "{外国人|がいこくじん}の　{学生|がくせい}が　{2人|ふたり}　います。",
+    "Có hai sinh viên người nước ngoài."
+   ]
+  ]
+ },
+ "3": {
+  "lines": [
+   [
+    "{国|くに}で　2か{月|げつ}　{日本語|にほんご}を　{勉強|べんきょう}しました。",
+    "Tôi đã học tiếng Nhật 2 tháng ở trong nước."
+   ]
+  ]
+ },
+ "4": {
+  "lines": [
+   [
+    "みかんを　いくつ　{買|か}いましたか。",
+    "Anh/Chị đã mua mấy quả quýt?"
+   ],
+   [
+    "……{8|やっ}つ　{買|か}いました。",
+    "…Tôi đã mua 8 quả."
+   ]
+  ]
+ },
+ "5": {
+  "lines": [
+   [
+    "この　{会社|かいしゃ}に　{外国人|がいこくじん}が　{何人|なんにん}　いますか。",
+    "Ở công ty này có mấy người nước ngoài?"
+   ],
+   [
+    "……5{人|にん}　います。",
+    "…Có 5 người."
+   ]
+  ]
+ },
+ "6": {
+  "lines": [
+   [
+    "{毎晩|まいばん}　{何時間|なんじかん}　{日本語|にほんご}を　{勉強|べんきょう}しますか。",
+    "Mỗi tối anh/chị học tiếng Nhật mấy tiếng?"
+   ],
+   [
+    "……2{時間|じかん}　{勉強|べんきょう}します。",
+    "…Tôi học 2 tiếng."
+   ]
+  ]
+ },
+ "7": {
+  "lines": [
+   [
+    "どのくらい　{日本語|にほんご}を　{勉強|べんきょう}しましたか。",
+    "Anh/Chị đã học tiếng Nhật được bao lâu rồi?"
+   ],
+   [
+    "……3{年|ねん}　{勉強|べんきょう}しました。",
+    "…Tôi đã học được 3 năm."
+   ]
+  ]
+ },
+ "8": {
+  "lines": [
+   [
+    "{大阪|おおさか}から　{東京|とうきょう}まで　どのくらい　かかりますか。",
+    "Từ Osaka đến Tokyo mất bao lâu?"
+   ],
+   [
+    "……{新幹線|しんかんせん}で　2{時間半|じかんはん}　かかります。",
+    "…Mất 2 tiếng rưỡi đi bằng tàu Shinkansen."
+   ]
+  ]
+ },
+ "9": {
+  "lines": [
+   [
+    "{学校|がっこう}に　{先生|せんせい}が　30{人|にん}ぐらい　います。",
+    "Ở trường học có khoảng 30 giáo viên."
+   ]
+  ]
+ },
+ "10": {
+  "lines": [
+   [
+    "15{分|ふん}ぐらい　かかります。",
+    "Mất khoảng 15 phút."
+   ]
+  ]
+ },
+ "11": {
+  "lines": [
+   [
+    "1か{月|げつ}に　2{回|かい}　{映画|えいが}を　{見|み}ます。",
+    "Một tháng tôi xem phim 2 lần."
+   ]
+  ]
+ },
+ "12": {
+  "lines": [
+   [
+    "パワー{電気|でんき}に　{外国人|がいこくじん}の　{社員|しゃいん}が　{1人|ひとり}だけ　います。",
+    "Công ty điện Power chỉ có một nhân viên người nước ngoài."
+   ]
+  ]
+ },
+ "13": {
+  "lines": [
+   [
+    "{休|やす}みは　{日曜日|にちようび}だけです。",
+    "Ngày nghỉ của tôi chỉ có chủ nhật thôi."
+   ]
+  ]
+ }
+};
+const CIRC = ["","①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩","⑪","⑫","⑬","⑭","⑮","⑯","⑰","⑱","⑲","⑳","㉑","㉒","㉓","㉔","㉕","㉖","㉗","㉘","㉙","㉚"];
+const PATTERNS = [
+ [
+  "{会議室|かいぎしつ}に　{机|つくえ}が　{7|なな}つ　あります。",
+  "Ở phòng họp có 7 cái bàn."
+ ],
+ [
+  "わたしは　{日本|にほん}に　1{年|ねん}　います。",
+  "Tôi ở Nhật 1 năm."
+ ]
+];
+const POINTS = [
+ {
+  "t": "Cách đếm số lượng",
+  "parts": [
+   {
+    "h": "1) ひとつ, ふたつ, …… とお",
+    "p": "ひとつ, ふたつ, …… とお được dùng để đếm số lượng đồ vật từ 1 đến 10. Khi đếm từ 11 trở lên thì chỉ dùng chữ số."
+   },
+   {
+    "h": "2) Các Trợ số từ (từ chỉ đơn vị)",
+    "p": "Khi đếm số lượng người hay vật, hoặc biểu thị số lượng của một đối tượng nào đó thì tùy vào đối tượng đếm mà các trợ số từ khác nhau sẽ được sử dụng. Trợ số từ được đặt ngay sau số từ.",
+    "html": "<div class=\"tblwrap\"><table style=\"width:100%;border-collapse:collapse;margin:10px 0;font-size:15px\"><tr><th style=\"background:#1F2430;color:#fff;padding:8px;text-align:left\">Trợ số từ</th><th style=\"background:#1F2430;color:#fff;padding:8px;text-align:left\">Cách dùng</th></tr><tr style=\"background:#fff\"><td style=\"padding:8px;font-weight:700;\">―<ruby>人<rt>にん</rt></ruby></td><td style=\"padding:8px;\">Dùng để đếm số người. Trường hợp một người thì nói là ひとり（1<ruby>人<rt>り</rt></ruby>）, hai người là ふたり（2<ruby>人<rt>り</rt></ruby>）, 4<ruby>人<rt>にん</rt></ruby> nói là よにん.</td></tr><tr style=\"background:#F5EEEE\"><td style=\"padding:8px;font-weight:700;\">―<ruby>台<rt>だい</rt></ruby></td><td style=\"padding:8px;\">Dùng để đếm máy móc, và những phương tiện đi lại.</td></tr><tr style=\"background:#fff\"><td style=\"padding:8px;font-weight:700;\">―<ruby>枚<rt>まい</rt></ruby></td><td style=\"padding:8px;\">Dùng để đếm những vật mỏng, dẹt như tờ giấy, áo sơ-mi, đĩa ăn, đĩa CD, v.v..</td></tr><tr style=\"background:#F5EEEE\"><td style=\"padding:8px;font-weight:700;\">―<ruby>回<rt>かい</rt></ruby></td><td style=\"padding:8px;\">Dùng để đếm số lần.</td></tr></table></div>"
+   },
+   {
+    "p": "",
+    "html": "<div class=\"tblwrap\"><table style=\"width:100%;border-collapse:collapse;margin:10px 0;font-size:15px\"><tr><th style=\"background:#1F2430;color:#fff;padding:8px;text-align:left\">Trợ số từ</th><th style=\"background:#1F2430;color:#fff;padding:8px;text-align:left\">Đơn vị thời gian</th></tr><tr style=\"background:#fff\"><td style=\"padding:8px;font-weight:700;\">―<ruby>分<rt>ふん</rt></ruby></td><td style=\"padding:8px;\">phút</td></tr><tr style=\"background:#F5EEEE\"><td style=\"padding:8px;font-weight:700;\">―<ruby>時間<rt>じかん</rt></ruby></td><td style=\"padding:8px;\">tiếng</td></tr><tr style=\"background:#fff\"><td style=\"padding:8px;font-weight:700;\">―<ruby>日<rt>にち</rt></ruby></td><td style=\"padding:8px;\">ngày (giống cách nói ngày tháng trừ trường hợp một ngày thì không đọc là ついたち, mà là いちにち.)</td></tr><tr style=\"background:#F5EEEE\"><td style=\"padding:8px;font-weight:700;\">―<ruby>週間<rt>しゅうかん</rt></ruby></td><td style=\"padding:8px;\">tuần</td></tr><tr style=\"background:#fff\"><td style=\"padding:8px;font-weight:700;\">―か<ruby>月<rt>げつ</rt></ruby></td><td style=\"padding:8px;\">tháng</td></tr><tr style=\"background:#F5EEEE\"><td style=\"padding:8px;font-weight:700;\">―<ruby>年<rt>ねん</rt></ruby></td><td style=\"padding:8px;\">năm</td></tr></table></div>"
+   }
+  ]
+ },
+ {
+  "t": "Cách dùng số lượng từ",
+  "parts": [
+   {
+    "h": "1) Vị trí của số lượng từ",
+    "p": "Số lượng từ (tổ hợp Số từ đi kèm Trợ số từ) về nguyên tắc được đặt ngay sau tổ hợp Danh từ + Trợ từ (quy định chủng loại Số lượng từ). Tuy nhiên, số lượng từ chỉ độ dài thời gian thì không hẳn như vậy.",
+    "ex": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "h": "2) Cách hỏi số lượng — (1) いくつ",
+    "p": "Khi hỏi số lượng của những vật đếm bằng cách đếm ở mục 1. 1) thì dùng いくつ.",
+    "ex": [
+     4
+    ]
+   },
+   {
+    "h": "(2) なん＋Trợ số từ",
+    "p": "Khi hỏi số lượng của những đối tượng được đếm bằng các Trợ số từ ở mục 1. 2) thì dùng なん＋Trợ số từ.",
+    "ex": [
+     5,
+     6
+    ]
+   },
+   {
+    "h": "(3) どのくらい",
+    "p": "Khi hỏi về (độ dài) thời gian dùng どのくらい.",
+    "ex": [
+     7,
+     8
+    ]
+   },
+   {
+    "h": "3) ～ぐらい",
+    "p": "ぐらい được thêm vào sau Số lượng từ để biểu thị con số đại khái.",
+    "ex": [
+     9,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "t": "Số lượng từ (chỉ thời gian) に ―回 Động từ",
+  "parts": [
+   {
+    "p": "Cách nói này dùng để biểu thị tần suất.",
+    "html": "<div style=\"display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:10px 0\"><div style=\"text-align:center\"><span style=\"display:inline-block;background:#B23A2E;color:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:18px\">Số lượng từ</span><div class=\"small\">chỉ thời gian</div></div><span style=\"font-weight:700;font-size:20px;padding:6px 2px\">に</span><div style=\"text-align:center\"><span style=\"display:inline-block;background:#2E5E4E;color:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:18px\">―回</span></div><div style=\"text-align:center\"><span style=\"display:inline-block;background:#B23A2E;color:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:18px\">Động từ</span></div></div>"
+   },
+   {
+    "p": "",
+    "ex": [
+     11
+    ]
+   }
+  ]
+ },
+ {
+  "t": "Số lượng từ だけ／Danh từ だけ",
+  "parts": [
+   {
+    "p": "だけ được đặt sau số lượng từ hoặc danh từ để biểu thị ý nghĩa là “không nhiều hơn thế” hoặc “ngoài ra không có cái khác”.",
+    "html": "<div style=\"display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:10px 0\"><div style=\"text-align:center\"><span style=\"display:inline-block;background:#B23A2E;color:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:18px\">Số lượng từ／Danh từ</span></div><div style=\"text-align:center\"><span style=\"display:inline-block;background:#2E5E4E;color:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:18px\">だけ</span><div class=\"small\">chỉ</div></div></div>"
+   },
+   {
+    "p": "",
+    "ex": [
+     12,
+     13
+    ]
+   }
+  ]
+ }
+];
+
+// ---------- Tiện ích ----------
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ruby = (s) => esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
+const plain = (s) => s.replace(/\{([^|}]+)\|([^}]+)\}/g, "$1");
+const kana = (s) => s.replace(/\{([^|}]+)\|([^}]+)\}/g, "$2");
+const jpWrap = (html) => html.replace(/([　-ヿ一-鿿＀-￯]+)/g, '<span class="jp">$1</span>');
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let jaVoice = null;
+function loadVoice() { const v = speechSynthesis.getVoices(); jaVoice = v.find((x) => x.lang && x.lang.startsWith("ja")) || null; }
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(kana(text).replace(/[［］：]/g, " "));
+  u.lang = "ja-JP"; u.rate = 0.85; if (jaVoice) u.voice = jaVoice;
+  try { speechSynthesis.speak(u); } catch (e) {}
+}
+
+// ---------- Lý thuyết ----------
+function exHTML(n, label) {
+  const e = EX[n];
+  const lines = e.lines.map(([j, v]) => `<div class="j">${ruby(j)}</div><div class="v">${esc(v)}</div>`).join("");
+  const all = e.lines.map((l) => l[0]).join("。");
+  return `<div class="ex"><span class="n">${label || CIRC[n]}</span><div class="lines">${lines}</div><button class="speak" title="Nghe" data-say="${esc(all)}">🔊</button></div>`;
+}
+function renderPoints() {
+  let h = "";
+  POINTS.forEach((pt, i) => {
+    h += `<div class="point"><h2><span class="num">${i + 1}</span><span>${jpWrap(pt.t)}</span></h2>`;
+    pt.parts.forEach((pa) => {
+      if (pa.h) h += `<h3>${jpWrap(pa.h)}</h3>`;
+      if (pa.p) h += `<p>${jpWrap(pa.p)}</p>`;
+      if (pa.html) h += pa.html;
+      (pa.ex || []).forEach((n) => (h += exHTML(n)));
+      if (pa.note) h += `<div class="note"><b>[Chú ý]</b> ${jpWrap(pa.note)}</div>`;
+    });
+    h += `</div>`;
+  });
+  h += `<div class="point patterns"><h2><span class="num">文</span><span>Mẫu câu Bài 11</span></h2>`;
+  PATTERNS.forEach(([j, v], i) => {
+    h += `<div class="ex" style="background:#fff"><span class="n">${i + 1}.</span><div class="lines"><div class="j">${ruby(j)}</div><div class="v">${esc(v)}</div></div><button class="speak" title="Nghe" data-say="${esc(j)}">🔊</button></div>`;
+  });
+  h += `</div>`;
+  document.getElementById("points").innerHTML = h;
+}
+renderPoints();
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-say]");
+  if (b) { e.stopPropagation(); speak(b.dataset.say); return; }
+  const v = e.target.closest(".ex .v");
+  if (v && document.body.classList.contains("hidevn")) v.classList.toggle("peek");
+});
+document.getElementById("furi").onchange = (e) => { document.body.classList.toggle("nofuri", !e.target.checked); document.getElementById("furi2").checked = e.target.checked; };
+document.getElementById("furi2").onchange = (e) => { document.body.classList.toggle("nofuri", !e.target.checked); document.getElementById("furi").checked = e.target.checked; };
+document.getElementById("hidevn").onchange = (e) => document.body.classList.toggle("hidevn", e.target.checked);
+
+// ---------- Tabs ----------
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main section").forEach((s) => (s.hidden = s.id !== b.dataset.tab));
+}));
+
+// ---------- Thẻ ghi nhớ ----------
+const CARDS = [];
+PATTERNS.forEach(([j, v], i) => CARDS.push({ tag: "Mẫu câu " + (i + 1), j, v }));
+Object.keys(EX).forEach((n) => {
+  const e = EX[n];
+  CARDS.push({ tag: "Ví dụ " + CIRC[n], j: e.lines.map((l) => l[0]).join("\n"), v: e.lines.map((l) => l[1]).join("\n") });
+});
+let order = CARDS.map((_, i) => i), pos = 0, flipped = false;
+const cardEl = document.getElementById("card");
+const dir = () => document.querySelector("input[name=dir]:checked").value;
+function renderCard() {
+  const c = CARDS[order[pos]];
+  const showJ = (dir() === "jv") !== flipped;
+  const body = showJ ? c.j.split("\n").map((l) => `<div class="j">${ruby(l)}</div>`).join("")
+                     : c.v.split("\n").map((l) => `<div>${esc(l)}</div>`).join("");
+  cardEl.className = "card" + (flipped ? " back" : "");
+  cardEl.innerHTML = `<span class="tag">${c.tag}</span><div class="face">${body}</div><span class="hint">${flipped ? "Mặt sau" : "Bấm để lật"}</span>`;
+  document.getElementById("cardCount").textContent = `${pos + 1} / ${CARDS.length}`;
+  document.getElementById("prev").disabled = pos === 0;
+  document.getElementById("next").disabled = pos === CARDS.length - 1;
+}
+const flip = () => { flipped = !flipped; renderCard(); };
+const go = (d) => { const p = pos + d; if (p < 0 || p >= CARDS.length) return; pos = p; flipped = false; renderCard(); };
+cardEl.onclick = flip;
+document.getElementById("flip").onclick = flip;
+document.getElementById("prev").onclick = () => go(-1);
+document.getElementById("next").onclick = () => go(1);
+document.getElementById("shuf").onclick = () => { order = shuffle(order); pos = 0; flipped = false; renderCard(); };
+document.getElementById("say").onclick = () => speak(CARDS[order[pos]].j.replace(/\n/g, "。"));
+document.querySelectorAll("input[name=dir]").forEach((r) => (r.onchange = () => { flipped = false; renderCard(); }));
+document.addEventListener("keydown", (e) => {
+  if (document.getElementById("the").hidden) return;
+  if (e.key === "ArrowLeft") go(-1);
+  else if (e.key === "ArrowRight") go(1);
+  else if (e.key === " ") { e.preventDefault(); flip(); }
+});
+renderCard();
+
+// ---------- Trắc nghiệm ----------
+// a = đáp án đúng (đặt đầu mảng, sẽ được trộn khi hiển thị); why = giải thích theo sách
+const QS = [
+ {
+  "s": "Đếm 4 quả táo:",
+  "j": "りんごを（　）{買|か}いました。",
+  "o": [
+   "よっつ",
+   "よにん",
+   "よんまい",
+   "よんだい"
+  ],
+  "jpOpts": true,
+  "why": "Điểm 1-1): đếm đồ vật từ 1–10 dùng ひとつ…とお; 4 cái là よっつ (ví dụ ①)."
+ },
+ {
+  "s": "Cách đọc đúng của 2人:",
+  "o": [
+   "ふたり",
+   "ににん",
+   "ふたつ",
+   "ふつか"
+  ],
+  "jpOpts": true,
+  "why": "Điểm 1-2): hai người là ふたり."
+ },
+ {
+  "s": "Đếm tem, bưu thiếp (vật mỏng) dùng trợ số từ:",
+  "o": [
+   "―{枚|まい}",
+   "―{台|だい}",
+   "―{回|かい}",
+   "―{人|にん}"
+  ],
+  "jpOpts": true,
+  "why": "Điểm 1-2): ―枚 dùng để đếm những vật mỏng, dẹt."
+ },
+ {
+  "s": "Đếm máy móc, xe cộ dùng trợ số từ:",
+  "o": [
+   "―{台|だい}",
+   "―{枚|まい}",
+   "―つ",
+   "―{分|ふん}"
+  ],
+  "jpOpts": true,
+  "why": "Điểm 1-2): ―台 dùng để đếm máy móc, phương tiện đi lại."
+ },
+ {
+  "s": "“Một ngày” (khoảng thời gian) đọc là:",
+  "o": [
+   "いちにち",
+   "ついたち",
+   "いちび",
+   "ひとひ"
+  ],
+  "jpOpts": true,
+  "why": "Điểm 1-2): ―日 chỉ một ngày thì không đọc là ついたち mà là いちにち."
+ },
+ {
+  "s": "Câu nào đặt số lượng từ đúng vị trí?",
+  "o": [
+   "りんごを　{4|よっ}つ　{買|か}いました。",
+   "{4|よっ}つ　りんごを　{買|か}いました。",
+   "りんご　{4|よっ}つを　{買|か}いました。",
+   "りんごを　{買|か}いました　{4|よっ}つ。"
+  ],
+  "jpOpts": true,
+  "why": "Điểm 2-1): số lượng từ đặt ngay sau Danh từ＋Trợ từ."
+ },
+ {
+  "s": "Hỏi số người:",
+  "j": "この　{会社|かいしゃ}に　{外国人|がいこくじん}が（　）いますか。",
+  "o": [
+   "{何人|なんにん}",
+   "いくつ",
+   "どのくらい",
+   "{何回|なんかい}"
+  ],
+  "jpOpts": true,
+  "why": "Điểm 2-2)(2): hỏi số lượng đếm bằng trợ số từ dùng なん＋trợ số từ (ví dụ ⑤)."
+ },
+ {
+  "s": "Hỏi độ dài thời gian:",
+  "j": "{大阪|おおさか}から　{東京|とうきょう}まで（　）かかりますか。",
+  "o": [
+   "どのくらい",
+   "いくつ",
+   "{何人|なんにん}",
+   "いつ"
+  ],
+  "jpOpts": true,
+  "why": "Điểm 2-2)(3): hỏi về (độ dài) thời gian dùng どのくらい (ví dụ ⑧)."
+ },
+ {
+  "s": "“Mất khoảng 15 phút”:",
+  "o": [
+   "15{分|ふん}ぐらい　かかります。",
+   "15{分|ふん}だけ　かかります。",
+   "ぐらい　15{分|ふん}　かかります。",
+   "15{分|ふん}に　かかります。"
+  ],
+  "jpOpts": true,
+  "why": "Điểm 2-3): ぐらい thêm vào sau số lượng từ để biểu thị con số đại khái (ví dụ ⑩)."
+ },
+ {
+  "s": "Điền trợ từ biểu thị tần suất:",
+  "j": "1か{月|げつ}（　）2{回|かい}　{映画|えいが}を　{見|み}ます。",
+  "o": [
+   "に",
+   "で",
+   "を",
+   "が"
+  ],
+  "jpOpts": true,
+  "why": "Điểm 3: Số lượng từ (thời gian) に ―回 Động từ (ví dụ ⑪)."
+ },
+ {
+  "s": "Chọn nghĩa đúng:",
+  "j": "{休|やす}みは　{日曜日|にちようび}だけです。",
+  "o": [
+   "Ngày nghỉ của tôi chỉ có chủ nhật thôi.",
+   "Ngày nghỉ của tôi là chủ nhật và thứ bảy.",
+   "Chủ nhật tôi không nghỉ.",
+   "Ngày nghỉ của tôi khoảng chủ nhật."
+  ],
+  "why": "Điểm 4: だけ = “ngoài ra không có cái khác” (ví dụ ⑬)."
+ }
+];
+let qs = [], qi = 0, score = 0, wrong = [];
+function startQuiz() {
+  qs = shuffle(QS).map((q) => ({ ...q, opts: shuffle(q.o), ans: q.o[0] }));
+  qi = 0; score = 0; wrong = [];
+  renderQ();
+}
+function optHTML(t) { return /[぀-ヿ一-鿿]/.test(t) ? `<span class="jp">${ruby(t)}</span>` : jpWrap(esc(t)); }
+function renderQ() {
+  const box = document.getElementById("quiz");
+  if (qi >= qs.length) {
+    const pct = Math.round((score / qs.length) * 100);
+    const msg = pct === 100 ? "Tuyệt vời! 🎉" : pct >= 70 ? "Tốt lắm! Ôn lại vài câu sai nhé." : "Hãy xem lại phần Lý thuyết rồi làm lại nhé.";
+    box.innerHTML = `<div class="result"><div class="big">${score}/${qs.length}</div><div>${msg}</div>
+      ${wrong.length ? `<div class="review"><b>Các câu cần xem lại:</b>${wrong.map((w) => `<div>${jpWrap(esc(w.s))} ${w.j ? `<span class="jp">${ruby(w.j)}</span>` : ""}<br>✔ Đáp án: ${optHTML(w.ans)}<br><span class="small">${jpWrap(esc(w.why))}</span></div>`).join("")}</div>` : ""}
+      <p><button class="btn" id="again">Làm lại (trộn câu)</button></p></div>`;
+    document.getElementById("again").onclick = startQuiz;
+    return;
+  }
+  const q = qs[qi];
+  box.innerHTML = `<div class="q"><div class="meta"><span>Câu ${qi + 1} / ${qs.length}</span><span>Đúng: ${score}</span></div>
+    <div class="bar"><i style="width:${(qi / qs.length) * 100}%"></i></div>
+    <div class="stem">${jpWrap(esc(q.s))}${q.j ? `<span class="j">${ruby(q.j)}</span>` : ""}</div>
+    <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(65 + k)}. ${optHTML(o)}</button>`).join("")}</div>
+    <div id="after"></div></div>`;
+  box.querySelectorAll(".opt").forEach((b) => (b.onclick = () => answer(+b.dataset.k)));
+}
+function answer(k) {
+  const q = qs[qi], chosen = q.opts[k], ok = chosen === q.ans;
+  if (ok) score++; else wrong.push(q);
+  document.querySelectorAll(".opt").forEach((b) => {
+    b.disabled = true;
+    const t = q.opts[+b.dataset.k];
+    if (t === q.ans) b.classList.add("ok");
+    else if (+b.dataset.k === k) b.classList.add("bad");
+  });
+  document.getElementById("after").innerHTML = `<div class="explain"><b class="${ok ? "ok" : "bad"}">${ok ? "✔ Chính xác!" : "✘ Chưa đúng."}</b> ${jpWrap(esc(q.why))}</div>
+    <p style="text-align:right;margin:14px 0 0"><button class="btn" id="nextQ">${qi + 1 < qs.length ? "Câu tiếp →" : "Xem kết quả"}</button></p>`;
+  document.getElementById("nextQ").onclick = () => { qi++; renderQ(); };
+  document.getElementById("nextQ").focus();
+}
+startQuiz();
+</script>
+</body>
+</html>
